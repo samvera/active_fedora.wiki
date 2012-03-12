@@ -1,5 +1,6 @@
-Welcome to the active_fedora wiki!
+Welcome to the active-fedora wiki!
 If you edit these pages, use textile as the edit mode (github defaults to Markdown, which messes up our markup).
 
-h2. How do I...
+h2. Reference for active-fedora users
 
+Our FAQ page is called [[How do I ...]]
