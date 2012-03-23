@@ -1,4 +1,2 @@
-h2. Reference for active-fedora users
-
 Our FAQ page is called [[How do I ...]]
 [[Getting-Started:---Console-Tour]]
