@@ -269,7 +269,7 @@ copy_as_base.datastreams["extraMetadataForFun"].class
 => ActiveFedora::Datastream
 </pre>
 
-If you want the model-specific metadata to be deserialized, you must call load_instance on the appropriate ActiveFedora model class.  This will load all of the same info as ActiveFedora::Base, but it will also attempt to deserialize the xml from any metadata datastreams that were declared by the has_metadata method in the model.
+If you want the model-specific metadata to be deserialized, you must call find on the appropriate ActiveFedora model class.  This will load all of the same info as ActiveFedora::Base, but it will also attempt to deserialize the xml from any metadata datastreams that were declared by the has_metadata method in the model.
 
 <pre>
 copy_as_specialthing = SpecialThing.find(newthing.pid)
@@ -280,11 +280,12 @@ copy_as_specialthing.datastreams["extraMetadataForFun"].class
 </pre>
 
 
-You can use "find" instead of "load_instance".  In practice, we tend to use load_instance though -- it's more direct.
-
 <pre>
-Base.find("changeme:30")
+Base.find("changeme:30", :cast=>true)
+=> <# SpecialThing @pid="changeme:30">
+
 SpecialThing.find("changeme:30")
+=> <# SpecialThing @pid="changeme:30">
 </pre>
 
 
@@ -317,7 +318,7 @@ ActiveFedora Models for Fedora objects don't actually do much.  They mainly keep
 Let's load an instance of the SpecialThing model and take a look at its datastreams.
 
 <pre>
-st = SpecialThing.load_instance("hydrangea:fixture_mods_article1")
+st = SpecialThing.find("hydrangea:fixture_mods_article1")
 st.datastreams
 ... woah.  that's a lot of stuff.  how about just the datastream ids
 st.datastreams.keys
