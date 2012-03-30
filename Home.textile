@@ -1,2 +1,2 @@
 Our FAQ page is called [[How do I ...]]
-[[Getting-Started:---Console-Tour]]
+[[Getting-Started:-Console-Tour]]
