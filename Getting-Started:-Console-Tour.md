@@ -1,10 +1,10 @@
 The concepts covered in this tutorial can be applied in any application with the active-fedora gem installed. (Don't forget to "require 'active-fedora'").
 
-h2. Dependencies
+## Dependencies
 
 You will need Ruby 1.8.7+ to go through this tutorial.  If you don't have Ruby 1.8.7 installed, "RVM":https://rvm.beginrescueend.com/ is the best way to install it.
 
-h2. Get a Copy of the Code
+## Get a Copy of the Code
 
 It is probably easiest to Because this tutorial uses the sample files included   For this tutorial, you're cloning a full copy of the active-fedora code so you have access to the sample files that are stored there.
 
@@ -26,10 +26,9 @@ Now let bundler handle installing active-fedora's dependencies:
 <pre>
 bundle install
 </pre>
+## Run Solr & Fedora
 
-h2. Run Solr & Fedora
-
-h3. Get a copy of hydra-jetty and start it (easiest)
+### Get a copy of hydra-jetty and start it (easiest)
 
 "hydra-jetty":http://github.com/projecthydra/hydra-jetty is a copy of a Jetty server with Fedora and Solr installed and ready to use with ActiveFedora.  Grab a copy and start it up.
 
@@ -41,7 +40,7 @@ java -jar start.jar
 
 This will start Jetty and spit a bunch of info out onto the console.  Leave that terminal window open and open a new one to play around with ActiveFedora.
 
-h2. Open up the (Rails) Console (or, use irb)
+## Open up the (Rails) Console (or, use irb)
 
 <pre>
 script/console
@@ -53,7 +52,7 @@ require "active-fedora"
 require "spec/samples/models/hydrangea_article" # these are the sample models and datastreams that come with ActiveFedora
 </pre>
 
-h2. Initialize ActiveFedora
+## Initialize ActiveFedora
 
 In order to function, ActiveFedora needs to know where Fedora and Solr are running.  It gets this information from a YAML file.  You can see a sample fedora.yml in the ActiveFedora code on GitHub: "http://github.com/mediashelf/active_fedora/blob/master/config/fedora.yml":http://github.com/mediashelf/active_fedora/blob/master/config/fedora.yml
 
@@ -63,13 +62,13 @@ If you want to use a different yml file, put your info (pointing ActiveFedora to
 
 <pre>ActiveFedora.init("path/to/fedora.yml")</pre>
 
-h4. ActiveFedora within Rails
+#### ActiveFedora within Rails
 
 If you are running a rails app, ActiveFedora.init will automatically look for config/fedora.yml
 
 Also, within a rails app, you should create a file in config/initializers (ie. fedora_config.rb) that calls ActiveFedora.init
 
-h2. Load a Fixture Object To Play With
+## Load a Fixture Object To Play With
 
 The ActiveFedora code includes sample Fedora objects (as foxml files) that you can load into a Fedora repository and play around with.  Here we will load the one called hydrangea_fixture_mods_article1.foxml.xml:
 
@@ -96,7 +95,7 @@ To see a more complete implementation of importing and deleting Fedora objects, 
 *When you're done playing around with importing and deleting, make sure that you leave a copy of hydrangea:fixture_mods_article1 in fedora so we can play with it.*
 
 
-h2. Define a Model for Your (Active)Fedora Objects
+## Define a Model for Your (Active)Fedora Objects
 
 Look at the SpecialThing model defined in spec/samples/special_thing.rb to see how you declare an ActiveFedora model.
 
@@ -117,7 +116,7 @@ This pid was retrieved from Fedora's getNextPid method.
 
 Your object will not show up in the actual Fedora repository until you save it using newthing.save, but let's hold off on saving it for now.
 
-h2. Fedora RELATIONSHIPS in ActiveFedora
+## Fedora RELATIONSHIPS in ActiveFedora
 
 ActiveFedora provides convenience methods for creating and editing Fedora RELS-EXT relationships.  It also auto-generates methods for searching these relationships with Solr. (see https://github.com/projecthydra/solrizer and https://github.com/projecthydra/solrizer-fedora)
 
@@ -201,9 +200,9 @@ Note that you didn't have to save the "newthing" object in order for this relati
 Only the ActiveFedora object making the assertion needs to be saved in order for the search to work.  In our example above, new_obj asserts :has_derivation (rather than the derivative asserting :is_derivation_of), so only new_obj had to be saved. 
 
 
-h2. Fedora DATASTREAMS & METADATA in ActiveFedora
+## Fedora DATASTREAMS & METADATA in ActiveFedora
 
-h3. Blobs (a.k.a. File Datastreams, a.k.a Managed Content Datastreams)
+### Blobs (a.k.a. File Datastreams, a.k.a Managed Content Datastreams)
 
 Here we create a simple Datastream (using the default Datastream model). 
 
@@ -221,7 +220,7 @@ newthing.save
 Now use your browser to find the file datastreams in Fedora ...
 
 
-h3. On auto-generating datastream ids
+### On auto-generating datastream ids
 
 If you don't specify a dsid, ActiveFedora will generate one for you.  In the example below, "DS1" is the dsID assigned to the new datastream
 
@@ -245,16 +244,16 @@ newthing.datastreams.keys
 newthing.save
 </pre>
 
-h2. Retrieving Existing Fedora Repository Objects 
+## Retrieving Existing Fedora Repository Objects 
 
-When you want your code to interact with existing digital objects in a Fedora repository, use the ActiveFedora load_instance method.
+When you want your code to interact with existing digital objects in a Fedora repository, use the ActiveFedora find method.
 
-You can use the load_instance class method on any kind of ActiveFedora::Base class to load objects from Fedora.  In the example below, the ActiveFedora object model for "copy_as_base" is ActiveFedora::Base.
+You can use the find class method on any kind of ActiveFedora::Base class to load objects from Fedora.  In the example below, the ActiveFedora object model for "copy_as_base" is ActiveFedora::Base.
 
 <pre>
 newthing.pid
 => "changeme:30"
-copy_as_base = ActiveFedora::Base.load_instance("changeme:30")
+copy_as_base = ActiveFedora::Base.find("changeme:30")
 copy_as_base.pid
 => "changeme:30"
 newthing.datastreams.keys
@@ -273,7 +272,7 @@ copy_as_base.datastreams["extraMetadataForFun"].class
 If you want the model-specific metadata to be deserialized, you must call load_instance on the appropriate ActiveFedora model class.  This will load all of the same info as ActiveFedora::Base, but it will also attempt to deserialize the xml from any metadata datastreams that were declared by the has_metadata method in the model.
 
 <pre>
-copy_as_specialthing = SpecialThing.load_instance(newthing.pid)
+copy_as_specialthing = SpecialThing.find(newthing.pid)
 copy_as_specialthing.datastreams["descMetadata"].class
 => Hydra::ModsArticleDatastream
 copy_as_specialthing.datastreams["extraMetadataForFun"].class
@@ -289,11 +288,11 @@ SpecialThing.find("changeme:30")
 </pre>
 
 
-h3. Finding Fedora Repository Objects of the Same Class
+### Finding Fedora Repository Objects of the Same Class
 
 All descendants of the ActiveFedora::Base class inherit the "find" method which searches Solr for Fedora repository objects of the given class.  The method is somewhat incomplete at the moment, but is functional.  We are actively working on making it better.
 
-h3. Finding Instances of the Class
+### Finding Instances of the Class
 
 Imitating ActiveRecord, the find(:all) method (inherited from the ActiveFedora::Base class) searches for instances of the calling class.  In current versions of the gem, this method searches solr using the active_fedora_model_field.  In future versions it will not hit solr at all, instead relying on Fedora's Resource Index and searching for anything that asserts "conformsTo" or "hasModel" relationships pointing at the given model.
 
@@ -311,7 +310,7 @@ solr_result = ActiveFedora::SolrService.instance.conn.query('has_model_s:info\:f
 This query will return a Solr::Result containing all of the objects that have conformsTo relationships pointing at info:fedora/afmodel:SpecialThing in their RELS-EXT.  This relationship gets added to the RELS-EXT whenever you save an object as a given ActiveFedora model and it does not get erased if you later save it as a different model.
 
 
-h2. More About ActiveFedora Models
+## More About ActiveFedora Models
 
 ActiveFedora Models for Fedora objects don't actually do much.  They mainly keep a list of datastream ids and associate them with classes that help you use the content from those datastreams.
 
@@ -327,7 +326,7 @@ st.datastreams.keys
 
 We see the three datastreams that are declared by the SpecialThing Model, but where did the other datastreams come from?
 
-h3. Default Fedora Datastreams
+### Default Fedora Datastreams
 
 The RELS-EXT is where Fedora objects store their relationships, so SpecialThing uses that datastream when it uses the methods created by has_relationship.
 
@@ -361,6 +360,6 @@ properties:
 
 Notice that properties and DC have been loaded as ActiveFedora::Datastream, RELS-EXT has been loaded as ActiveFedora::RelsExtDatastream, and the other three have been loaded as the classes specified in the Model.
 
-h2.  Where to Find More Information
+##  Where to Find More Information
 
 You can examine the files in lib/active_fedora/samples to learn more about how to define ActiveFedora models and OM-based datastreams.  We also suggest you read about OM-based [[Nokogiri Datastreams]] to learn about manipulating XML contained in datastreams.
