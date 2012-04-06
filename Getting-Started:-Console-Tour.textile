@@ -11,7 +11,7 @@ It is probably easiest to Because this tutorial uses the sample files included  
 First, clone the git repository and cd into the root:
 
 <pre>
-git clone git@github.com:mediashelf/active_fedora.git
+git clone git@github.com:projecthydra/active_fedora.git
 cd active_fedora
 </pre>
 
@@ -54,7 +54,7 @@ require "spec/samples/models/hydrangea_article" # these are the sample models an
 
 ## Initialize ActiveFedora
 
-In order to function, ActiveFedora needs to know where Fedora and Solr are running.  It gets this information from a YAML file.  You can see a sample fedora.yml in the ActiveFedora code on GitHub: "http://github.com/mediashelf/active_fedora/blob/master/config/fedora.yml":http://github.com/mediashelf/active_fedora/blob/master/config/fedora.yml
+In order to function, ActiveFedora needs to know where Fedora and Solr are running.  It gets this information from a YAML file.  You can see a sample fedora.yml in the ActiveFedora code on GitHub: "http://github.com/projecthydra/active_fedora/blob/master/config/fedora.yml":http://github.com/projecthydra/active_fedora/blob/master/config/fedora.yml
 
 ActiveFedora defaults to using the fedora.yml included in the gem, which points to a local instance of jetty running on port 8983 with fedora and solr installed.
 
@@ -89,7 +89,7 @@ The easiest way to delete an object from Fedora is to use the following line.  N
 </pre>
 
 
-To see a more complete implementation of importing and deleting Fedora objects, see the code in this gem's fedora rake tasks "https://github.com/mediashelf/active_fedora/blob/master/lib/tasks/fedora.rake":https://github.com/mediashelf/active_fedora/blob/master/lib/tasks/fedora.rake
+To see a more complete implementation of importing and deleting Fedora objects, see the code in this gem's fedora rake tasks "https://github.com/projecthydra/active_fedora/blob/master/lib/tasks/fedora.rake":https://github.com/projecthydra/active_fedora/blob/master/lib/tasks/fedora.rake
 
 
 *When you're done playing around with importing and deleting, make sure that you leave a copy of hydrangea:fixture_mods_article1 in fedora so we can play with it.*
