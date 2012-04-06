@@ -108,12 +108,18 @@ Get the pid of your new object:
 
 <pre>
 newthing.pid
-=> "changeme:30"
+=> "__DO_NOT_USE__"
 </pre>
 
-This pid was retrieved from Fedora's getNextPid method.  
+This indicates the object is not yet saved in fedora, and thus hasn't been assigned a pid.  Let's save it:
 
-Your object will not show up in the actual Fedora repository until you save it using newthing.save, but let's hold off on saving it for now.
+<pre>newthing.save
+=> true
+newthing.pid
+=> "changeme:30"
+<pre>
+
+When the object is saved a pid is assigned by Fedora's getNextPid method.  
 
 h2. Fedora RELATIONSHIPS in ActiveFedora
 
@@ -161,7 +167,7 @@ This method is actually making a search request to Solr -- it is looking in Solr
 Now we'll create another Fedora object (using the default ActiveFedora object model) and we'll use ActiveFedora's add_relationship method to relate our new object to the SpecialThing object.  We'll also save our new object in our Fedora repository.
 
 <pre>
-newobj = ActiveFedora::Base.new
+newobj = ActiveFedora::Base.create
 newobj.add_relationship(:has_derivation, newthing)
 => true
 
@@ -186,12 +192,12 @@ You can see objects in Fedora by going to http://localhost:8983/fedora/objects/(
 Now let's see if the "newthing" object has an "inspiration" relationship with our "newobj"
 
 <pre>
-newthing.inspirations
-=> ... (FIXME: put expected output here)
+newthing.inspirations.to_a
+=> [#<ActiveFedora::Base:2210314500 @pid="changeme:164" >]
+
 newthing.inspirations.each {|pt| puts pt.pid }
-=> ... (FIXME: put expected output here)
-newthing.inspirations(:response_format=>:id_array)
-=> ... (FIXME: put expected output here)
+changeme:164
+=> [#<ActiveFedora::Base:2210314500 @pid="changeme:164" >]
 </pre>
 
 Note that you didn't have to save the "newthing" object in order for this relationship to show up in Solr because it is an inbound relationship. 
@@ -280,7 +286,7 @@ copy_as_specialthing.datastreams["extraMetadataForFun"].class
 
 
 <pre>
-Base.find("changeme:30", :cast=>true)
+ActiveFedora::Base.find("changeme:30", :cast=>true)
 => <# SpecialThing @pid="changeme:30">
 
 SpecialThing.find("changeme:30")
@@ -304,7 +310,7 @@ SpecialThing.find(:all)
 You can also query solr directly like so:
 
 <pre>
-solr_result = ActiveFedora::SolrService.instance.conn.query('has_model_s:info\:fedora/afmodel\:SpecialThing')
+solr_result = ActiveFedora::SolrService.query('has_model_s:info\:fedora/afmodel\:SpecialThing')
 </pre>
 
 This query will return a Solr::Result containing all of the objects that have conformsTo relationships pointing at info:fedora/afmodel:SpecialThing in their RELS-EXT.  This relationship gets added to the RELS-EXT whenever you save an object as a given ActiveFedora model and it does not get erased if you later save it as a different model.
