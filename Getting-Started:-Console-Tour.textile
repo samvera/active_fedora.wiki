@@ -89,7 +89,7 @@ The easiest way to delete an object from Fedora is to use the following line.  N
 </pre>
 
 
-To see a more complete implementation of importing and deleting Fedora objects, see the code in this gem's fedora rake tasks "https://github.com/projecthydra/active_fedora/blob/master/lib/tasks/fedora.rake":https://github.com/projecthydra/active_fedora/blob/master/lib/tasks/fedora.rake
+To see a more complete implementation of importing and deleting Fedora objects, see the code in this gem's fedora rake tasks "https://github.com/projecthydra/active_fedora/blob/master/lib/tasks/active_fedora.rake":https://github.com/projecthydra/active_fedora/blob/master/lib/tasks/active_fedora.rake
 
 
 *When you're done playing around with importing and deleting, make sure that you leave a copy of hydrangea:fixture_mods_article1 in fedora so we can play with it.*
