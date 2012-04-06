@@ -192,12 +192,15 @@ You can see objects in Fedora by going to http://localhost:8983/fedora/objects/(
 Now let's see if the "newthing" object has an "inspiration" relationship with our "newobj"
 
 <pre>
-newthing.inspirations.to_a
+>> newthing.inspirations.to_a
 => [#<ActiveFedora::Base:2210314500 @pid="changeme:164" >]
 
-newthing.inspirations.each {|pt| puts pt.pid }
+>> newthing.inspirations.each {|pt| puts pt.pid }
 changeme:164
 => [#<ActiveFedora::Base:2210314500 @pid="changeme:164" >]
+
+>> newthing.inspiration_ids
+=> ["changeme:833"]
 </pre>
 
 Note that you didn't have to save the "newthing" object in order for this relationship to show up in Solr because it is an inbound relationship. 
