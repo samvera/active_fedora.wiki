@@ -49,7 +49,7 @@ script/console
 <pre> 
 require "rubygems"
 require "active-fedora"
-require "spec/samples/models/hydrangea_article" # these are the sample models and datastreams that come with ActiveFedora
+require "spec/samples/samples" # these are the sample models and datastreams that come with ActiveFedora
 </pre>
 
 ## Initialize ActiveFedora
