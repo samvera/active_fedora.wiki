@@ -117,7 +117,7 @@ This indicates the object is not yet saved in fedora, and thus hasn't been assig
 => true
 newthing.pid
 => "changeme:30"
-<pre>
+</pre>
 
 When the object is saved a pid is assigned by Fedora's getNextPid method.  
 
