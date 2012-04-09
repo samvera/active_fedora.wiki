@@ -6,7 +6,7 @@ You will need Ruby 1.8.7+ to go through this tutorial.  If you don't have Ruby 1
 
 h2. Get a Copy of the Code
 
-It is probably easiest to Because this tutorial uses the sample files included   For this tutorial, you're cloning a full copy of the active-fedora code so you have access to the sample files that are stored there.
+For this tutorial, you're cloning a full copy of the active-fedora code so you have access to the sample files that are stored there.
 
 First, clone the git repository and cd into the root:
 
