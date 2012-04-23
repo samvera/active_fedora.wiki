@@ -1,6 +1,6 @@
 ## Why?
 
-The most common method of configuring ActiveFedora is through the use of `fedora.yml` and `solr.yml` files. However, there may be times when you would rather configure ActiveFedora from code (e.g., within a larger framework that reads or acquires Fedora and Solr configuration info from another source).
+The most common method of configuring ActiveFedora is through the use of config files – `fedora.yml`, `solr.yml`, and `predicate_mappings.yml`. However, there may be times when you would rather configure ActiveFedora from code (e.g., within a larger framework that reads or acquires Fedora and Solr configuration info from another source).
 
 ## How?
 
@@ -40,3 +40,15 @@ To supply an alternate configuration source:
     end
 
     ActiveFedora.configurator = MyAppConfiguration.new
+
+## Extending ActiveFedora
+
+If you need to extend ActiveFedora in a way that requires new/different configuration information:
+
+1. Try to make your changes backward-compatible with reasonable defaults. 
+  1. If you change the assumed location of a config file, look for it in the old location as a fallback.
+  2. If you change the expected structure of an existing config hash, code in the ability to read the old format into the new to play nice with configurators that may live outside the ActiveFedora codebase.
+2. If you make a change that requires a new major configuration source (i.e., something that's not related to Fedora, Solr, or Predicate Mappings):
+  1. Have the code that needs it access it through `ActiveFedora.configurator.foo_config`
+  2. Add `ActiveFedora::FileConfigurator#foo_config` to provide the default implementation.
+  3. Document the expected response from `foo_config` above, on this page.
