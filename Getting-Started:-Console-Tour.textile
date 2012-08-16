@@ -55,7 +55,7 @@ h2. Initialize ActiveFedora
 
 In order to function, ActiveFedora needs to know where Fedora and Solr are running.  It gets this information from a YAML file.  You can see a sample fedora.yml in the ActiveFedora code on GitHub: "http://github.com/projecthydra/active_fedora/blob/master/config/fedora.yml":http://github.com/projecthydra/active_fedora/blob/master/config/fedora.yml
 
-ActiveFedora defaults to using the fedora.yml included in the gem, which points to a local instance of jetty running on port 8983 with fedora and solr installed.
+ActiveFedora defaults to using the fedora.yml included in the gem, which points to a local instance of jetty running on port 8983 with two fedora instances and solr installed.  Note that when running script/console, your environment will default to "test" which uses the fedora-test instance by default.
 
 If you want to use a different yml file, put your info (pointing ActiveFedora to specific Fedora & Solr URLs) into the file and pass its path to ActiveFedora.init:
 
