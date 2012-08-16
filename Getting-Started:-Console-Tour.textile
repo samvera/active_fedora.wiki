@@ -61,7 +61,7 @@ If you want to use a different yml file, put your info (pointing ActiveFedora to
 
 <pre>ActiveFedora.init(:fedora_config_path => "path/to/fedora.yml")</pre>
 
-*You must call this first* for it to work.  Once you've already initialized ActiveFedora, further calls to <code>ActiveFedora.init</code> will have no effect.
+*You must call this first* for it to work.  Once you've already initialized ActiveFedora (explicitly or not), further calls to <code>ActiveFedora.init</code> will have no effect.  Using ActiveFedora without calling <code>init</code> will still cause initialization to happen behind the scenes.
 
 h4. ActiveFedora within Rails
 
