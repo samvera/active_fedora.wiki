@@ -214,6 +214,8 @@ Only the ActiveFedora object making the assertion needs to be saved in order for
 
 h2. Fedora DATASTREAMS & METADATA in ActiveFedora
 
+**Note**: This is based on an older ActiveFedora::Datastream API.  Please update it if you know how to replicate this behavior with the new API, otherwise skip this section.
+
 h3. Blobs (a.k.a. File Datastreams, a.k.a Managed Content Datastreams)
 
 Here we create a simple Datastream (using the default Datastream model). 
