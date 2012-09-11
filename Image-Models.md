@@ -13,7 +13,7 @@ The Multiresimage model is used to represent an image object.  The image itself 
 
 **belongs_to :admin_policy, :class_name=> "AdminPolicy", :property=>:is_governed_by**
 
-Each object belongs to AdminPolicy object ("is_governed_by"). This helps us enforce authorization to images by having each object 
+Each object belongs to AdminPolicy object ("is_governed_by"). This helps us enforce authorization to images by having each object subscribe to a policy object.
 
 
 **has_and_belongs_to_many :collections, :class_name=> "DILCollection", :property=> :is_member_of**
