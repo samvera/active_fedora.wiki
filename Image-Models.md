@@ -23,7 +23,7 @@ Each image can belong to many ("is_member_of") user-generated Collections.  Each
 
 **has_and_belongs_to_many :vraworks, :class_name => "Vrawork", :property => :is_image_of**
 
-Each image can belong to ("is_image_of") many VRA work objects.  Each VRA Work object
+Each image can belong to ("is_image_of") many VRA work objects.  Each VRA Work object can have many images.
 
 
 ###Datastreams
