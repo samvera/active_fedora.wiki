@@ -34,3 +34,11 @@ All of the rockhall_pbcore_document fixtures are Archival Videos
 In order to use these objects, you will also need the ExternalVideo model from this project.
 
 
+## Digital Image Library (Northwestern University Library)
+
+Model and tests can be found here:
+
+https://gist.github.com/3700575
+
+###Description
+The Multiresimage model is used to represent an image object.  The image itself is an external datastream retrieved by using Fedora disseminators to translate requests to our Aware Image Server.
