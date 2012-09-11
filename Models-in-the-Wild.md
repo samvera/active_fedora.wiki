@@ -13,9 +13,9 @@ If your code is in a public repository, provide
 
 If your code is *not* in a public repository, provide a link to _gist_
 
-* _link_ to the model
-* _links_ to any tests for the model
-* _links_ to any fixture objects that are instances of the model
+* copy of the model
+* copies of any tests for the model
+* copies of any fixture objects that are instances of the model
 
 In both cases, include any code/info about datastreams, OM terminologies, etc.
 
