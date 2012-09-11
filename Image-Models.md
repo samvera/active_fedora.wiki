@@ -16,11 +16,11 @@ The Multiresimage model is used to represent an image object.  The image itself 
 Each object belongs to AdminPolicy object ("is_governed_by"). This helps us enforce authorization to images by having each object 
 
 
-**has_and_belongs_to_many :collections, :class_name=> "DILCollection", :property=> :is_member_of
+**has_and_belongs_to_many :collections, :class_name=> "DILCollection", :property=> :is_member_of**
 
 Each image can belong to many ("is_member_of") user-generated Collections.  Each user-generated Collection can have many images.
 
 
-**has_and_belongs_to_many :vraworks, :class_name => "Vrawork", :property => :is_image_of
+**has_and_belongs_to_many :vraworks, :class_name => "Vrawork", :property => :is_image_of**
 
 Each image can belong to ("is_image_of") many VRA work objects.  Each VRA Work object
