@@ -28,4 +28,9 @@ Each image can belong to ("is_image_of") many VRA work objects.  Each VRA Work o
 
 ###Datastreams
 **VRA**:  For the descriptive metadata about the image.  See http://www.loc.gov/standards/vracore/schemas.html
-**DELIV-OPS:** Uses the SVG schema to encode jp2 image path, size, crop, and rotation.
+
+**DELIV-OPS**: Uses the SVG schema to encode jp2 image path, size, crop, and rotation.
+
+**ARCHV-TECHMD**: Technical metadata for the archival image.
+
+**ARCHV-EXIF**: EXIF metadata for the archival image.
