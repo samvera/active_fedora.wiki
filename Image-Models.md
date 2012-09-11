@@ -34,3 +34,5 @@ Each image can belong to ("is_image_of") many VRA work objects.  Each VRA Work o
 **ARCHV-TECHMD**: Technical metadata for the archival image.
 
 **ARCHV-EXIF**: EXIF metadata for the archival image.
+
+**DELIV-TECHMD**: Technical metadata for the JPEG2000 image.
