@@ -1,5 +1,7 @@
 Share your working ActiveFedora Models here.
 
+Example of a thoroughly commented Model: https://github.com/projecthydra/active_fedora/blob/master/spec/samples/special_thing.rb
+
 ## What to Provide
 
 Model Name
