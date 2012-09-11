@@ -41,4 +41,4 @@ Model and tests can be found here:
 https://gist.github.com/3700575
 
 ###Description
-The Multiresimage model is used to represent an image object.  The image itself is an external datastream retrieved by using Fedora disseminators to translate requests to our Aware Image Server.
+The Multiresimage model is used to represent an image object.  The image itself is an external datastream retrieved by using Fedora disseminators to translate requests to our Aware Image Server.  We have an archival version of the image (generally a TIFF file), as well as the display version (JPEG2000).
