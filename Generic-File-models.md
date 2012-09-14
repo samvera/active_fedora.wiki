@@ -7,7 +7,7 @@ Back to [Sample Models](https://github.com/projecthydra/active_fedora/wiki/Model
 
 We use this model for all deposits to ScholarSphere, a research repository service at Penn State.  A GenericFile is a "Simple" object, and consists of the following components: 
 
-1. Noid-style pid
+1. Noid-style pid ([ActiveFedora override here](https://github.com/psu-stewardship/scholarsphere/blob/master/config/initializers/id_override.rb))
 2. 'content' datastream that contains the blob deposited by a user
 3. 'thumbnail' datastream, a derivative of the Content datastream (if appropriate to the file format)
 4. 'descMetadata' datastream, with descriptive metadata about the object, either entered by the user or extracted from the file, expressed in RDF and serialized in ntriples format
