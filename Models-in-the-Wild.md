@@ -23,7 +23,6 @@ In both cases, include any code/info about datastreams, OM terminologies, etc.
 
 # Sample Models
 
-[Video](https://github.com/projecthydra/active_fedora/wiki/Video-Models) | [Image](https://github.com/projecthydra/active_fedora/wiki/Image-Models) | Policy Object | Book | [Generic File](https://github.com/projecthydra/active_fedora/wiki/GenericFile-Models) 
-
+[Video](https://github.com/projecthydra/active_fedora/wiki/Video-Models) | [Image](https://github.com/projecthydra/active_fedora/wiki/Image-Models) | [Generic File](https://github.com/projecthydra/active_fedora/wiki/GenericFile-Models) | Policy Object | Book
 
 
