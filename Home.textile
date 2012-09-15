@@ -3,3 +3,5 @@ Our FAQ page is called [[How do I ...]]
 [[Nokogiri-Datastreams]]
 
 You can also find extensive "API Documentation at rubydoc.info":http://rubydoc.info/gems/active-fedora/frames
+
+If you're interested in seeing how Hydra / ActiveFedora users have modeled their content, see [[Models-in-the-Wild]] 
