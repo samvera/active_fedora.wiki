@@ -28,7 +28,7 @@ In both cases, include any code/info about datastreams, OM terminologies, etc.
 From dor-services at Stanford:
 You can see many examples of models used for our digital object workflow at https://github.com/sul-dlss/dor-services/tree/master/lib/dor/models. ActiveFedora models include [Item](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/item.rb), [Set](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/set.rb), and [Collection](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/collection.rb), and other model behaviors are mixed in via Describable, Embargoable, etc.
 * Admin Policy Object (APO): [model](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/admin_policy_object.rb) [fixture](https://github.com/sul-dlss/dor-services/blob/master/spec/fixtures/apo_druid_fg890hi1234.xml)
-* Item: [model](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/item.rb)
+* Item: [model](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/item.rb) [fixture](https://github.com/sul-dlss/dor-services/blob/master/spec/fixtures/item_druid_ab123cd4567.xml)
 * Set: [model](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/set.rb)
 * Collection: [model](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/collection.rb)
 * Workflow object: [model](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/workflow_object.rb)
