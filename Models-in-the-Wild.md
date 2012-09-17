@@ -25,4 +25,6 @@ In both cases, include any code/info about datastreams, OM terminologies, etc.
 
 [Video](https://github.com/projecthydra/active_fedora/wiki/Video-Models) | [Image](https://github.com/projecthydra/active_fedora/wiki/Image-Models) | [Generic File](https://github.com/projecthydra/active_fedora/wiki/GenericFile-Models) | Policy Object | Book
 
-
+From dor-services at Stanford:
+You can see many examples of models used for our digital object workflow at https://github.com/sul-dlss/dor-services/tree/master/lib/dor/models. 
+[An Item](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/item.rb)
