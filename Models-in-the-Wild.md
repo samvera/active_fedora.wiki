@@ -32,3 +32,5 @@ You can see many examples of models used for our digital object workflow at http
 * Set: [model](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/set.rb)
 * Collection: [model](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/collection.rb)
 * Workflow object: [model](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/workflow_object.rb)
+
+From Hydrus at Stanford: You can see model definitions at https://github.com/sul-dlss/hydrus/tree/master/app/models/hydrus. Notice that many of these are extensions of the models declared in dor-services, e.g., [the APO model](https://github.com/sul-dlss/hydrus/blob/master/app/models/hydrus/admin_policy_object.rb) extends the dor-services APO model.
