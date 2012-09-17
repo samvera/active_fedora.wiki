@@ -26,7 +26,8 @@ In both cases, include any code/info about datastreams, OM terminologies, etc.
 [Video](https://github.com/projecthydra/active_fedora/wiki/Video-Models) | [Image](https://github.com/projecthydra/active_fedora/wiki/Image-Models) | [Generic File](https://github.com/projecthydra/active_fedora/wiki/GenericFile-Models) | Policy Object | Book
 
 From dor-services at Stanford:
-You can see many examples of models used for our digital object workflow at https://github.com/sul-dlss/dor-services/tree/master/lib/dor/models. ActiveFedora models are [Item](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/item.rb), [Set](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/set.rb), and [Collection](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/collection.rb), and other model behaviors are mixed in via Describable, Embargoable, etc.
-* [Item](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/item.rb)
-* [Set](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/set.rb)
-* [Collection](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/collection.rb)
+You can see many examples of models used for our digital object workflow at https://github.com/sul-dlss/dor-services/tree/master/lib/dor/models. ActiveFedora models include [Item](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/item.rb), [Set](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/set.rb), and [Collection](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/collection.rb), and other model behaviors are mixed in via Describable, Embargoable, etc.
+* Item: [model](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/item.rb)
+* Set: [model](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/set.rb)
+* Collection: [model](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/collection.rb)
+* Workflow object: [model](https://github.com/sul-dlss/dor-services/blob/master/lib/dor/models/workflow_object.rb)
