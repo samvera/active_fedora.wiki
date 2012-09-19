@@ -1,7 +1,7 @@
 Back to [Sample Models](https://github.com/projecthydra/active_fedora/wiki/Models-in-the-Wild) page.
 
 # Generic File (Penn State)
-[Model](https://github.com/psu-stewardship/scholarsphere/blob/master/app/models/generic_file.rb) | [Test](https://github.com/psu-stewardship/scholarsphere/blob/master/spec/models/generic_file-spec.rb) | [Fixtures](https://github.com/psu-stewardship/scholarsphere/tree/master/spec/fixtures/scholarsphere)
+[Model](https://github.com/psu-stewardship/scholarsphere/blob/master/app/models/generic_file.rb) | [Test](https://github.com/psu-stewardship/scholarsphere/blob/master/spec/models/generic_file_spec.rb) | [Fixtures](https://github.com/psu-stewardship/scholarsphere/tree/master/spec/fixtures/scholarsphere)
 
 ## Description
 
