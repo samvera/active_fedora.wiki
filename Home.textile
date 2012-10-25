@@ -1,6 +1,7 @@
 Our FAQ page is called [[How do I ...]]
 [[Getting-Started:-Console-Tour]]
 [[Nokogiri-Datastreams]]
+[[Relationships]]
 
 You can also find extensive "API Documentation at rubydoc.info":http://rubydoc.info/gems/active-fedora/frames
 
