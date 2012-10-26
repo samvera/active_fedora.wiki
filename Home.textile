@@ -3,6 +3,7 @@ Getting Started: [[Console Tour|Getting-Started:-Console-Tour]]
 Frequently asked questions about:
 ** [[Disseminators|How do I ...]]
 ** [[Nokogiri-Datastreams]]
+** [[External Datastreams]]
 ** [[Relationships]]
 
 You can also find extensive "API Documentation at rubydoc.info":http://rubydoc.info/gems/active-fedora/frames
