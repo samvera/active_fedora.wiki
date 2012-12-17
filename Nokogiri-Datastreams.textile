@@ -294,7 +294,7 @@ The Model:
 
 h3. Using Data Types
 
-OM integrates with Solrizer to take terms defined in your OM terminology and puts them into solr.  Solrizer determines the names of the solr fields.  By default, terms are given field names that end in "_t", which most solr schemas is a multi-valued string.  As we've seen, you can alter this by using the :index_as option in your OM terminology to create :facetable solr fields, ending in "_facet", or :displayable solr fields, ending in "_display".
+OM integrates with Solrizer to index the terms from your xml document into Solr.  Solrizer determines the names of the solr fields and creates a solr document from the terms you've defined in you OM terminology.  With Solrizer 2.0, no terms will be put into solr unless you explicitly say so.  As we've seen, you can define how you want terms indexed by using the :index_as option in your OM terminology to create :searchable solr fields, ending in "_t"; :facetable solr fields, ending in "_facet"; or :displayable solr fields, ending in "_display".
 
 One further option, is to use :type to differentiate between terms that are searchable as strings, dates or booleans.  Take the following sample OM terms:
 
@@ -303,9 +303,9 @@ One further option, is to use :type to differentiate between terms that are sear
   set_terminology do |t|
     t.root
     
-    t.string(:type => :string, index_as[:searchable])
-    t.date(:type => :date, index_as[:searchable])
-    t.boolean(:type => :boolean, index_as[:searchable])
+    t.string(:type => :string, index_as => [:searchable])
+    t.date(:type => :date, index_as => [:searchable])
+    t.boolean(:type => :boolean, index_as => [:searchable])
   
   end
 
@@ -314,7 +314,6 @@ One further option, is to use :type to differentiate between terms that are sear
 The string term, would take an xml node like &lt;string&gt; and create a solr field called string_t with the node's text.  Likewise, date would create a solr field called date_dt from the &lt;date&gt; node, as well as boolean_b from the &lt;boolean&gt; node.
 
 The mapping of types to their solr fields is defined the "DefaultMapper":https://github.com/projecthydra/solrizer/blob/master/lib/solrizer/field_mapper.rb of Solrizer.  However, this is easily overridden if you require different kinds of mappings.  For more information, consult the documentation on the Solrizer gem.
-
 
 
 
