@@ -2,7 +2,7 @@ The concepts covered in this tutorial can be applied in any application with the
 
 h2. Dependencies
 
-You will need Ruby 1.9.3+ to go through this tutorial.  If you don't have Ruby 1.9.3 installed, "RVM":https://rvm.beginrescueend.com/ is the best way to install it.
+You will need Ruby 1.9.3+ to go through this tutorial.  If you don't have Ruby 1.9.3 installed, "RVM":https://rvm.io/ is the best way to install it.
 
 h2. Get a Copy of the Code
 
