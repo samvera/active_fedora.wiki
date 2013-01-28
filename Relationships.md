@@ -60,4 +60,4 @@ Add relationship from Component side: set `c.container` to Item and save `c` to 
 
 ## Custom Relationships
 
-ActiveFedora's default relationships are defined in config/predicate_mappings.yml of the active-fedora gem.  In order to add a new relationship, copy predicate_mappings.yml to the config/ directory of your code base.  The comments at the top of the file explain how to add new entries.
+ActiveFedora's default relationships are defined in `config/predicate_mappings.yml` of the active-fedora gem.  In order to add a new relationship, copy predicate_mappings.yml to the config/ directory of your code base.  The comments at the top of the file explain how to add new entries.
