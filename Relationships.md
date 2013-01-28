@@ -3,10 +3,10 @@
 ### A has_many B / B belongs_to A
 
     class A < ActiveFedora::Base
-      has_many :parts, :property => :is_part_of, :inbound => true
+      has_many :parts, :property => :is_part_of, :inbound => true, :class_name => 'B'
 
     class B < ActiveFedora::Base
-      belongs_to :container, :property => :is_part_of
+      belongs_to :container, :property => :is_part_of, :class_name => 'A'
 
 ## Examples
 
@@ -57,3 +57,7 @@ Add relationship from Component side: set `c.container` to Item and save `c` to 
      => #<Item:-4009734262823123442 @pid="changeme:10" > 
     >> i.parts
      => [#<Component:-1494282201889201822 @pid="changeme:9" >] 
+
+## Custom Relationships
+
+ActiveFedora's default relationships are defined in config/predicate_mappings.yml of the active-fedora gem.  In order to add a new relationship, copy predicate_mappings.yml to the config/ directory of your code base.  The comments at the top of the file explain how to add new entries.
