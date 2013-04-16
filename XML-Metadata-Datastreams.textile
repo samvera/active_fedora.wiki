@@ -1,6 +1,6 @@
-h1. Using OM-based NokogiriDatastreams
+h1. Using OM for XML-based Metadata
 
-This document is about working with (Active)Fedora datastreams with XML content.  Nokogiri is a ruby gem for working with xml, and OM (Opinionated Metadata) allows you to define a “terminology” to ease translation between XML and ruby objects.
+This document is about working with (Active)Fedora datastreams with XML content.  OM (Opinionated Metadata) allows you to define a “terminology” to ease translation between XML and ruby objects.
 
 h3. Learning More about OM (Opinionated Metadata)
 
@@ -82,7 +82,7 @@ mods_ds.find_by_terms(:person).each {|n| puts n.to_xml}
 
 Hydra::ModsArticleDatastream has all of the behaviors of an OM::Document.  
 
-h1. Setting the XML in a NokogiriDatastream from a file
+h1. Setting the XML in an OmDatastream from a file
 
 h2. Creating a new Datastream using from_xml
 
