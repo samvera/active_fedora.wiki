@@ -1,13 +1,16 @@
-Getting Started: [[Console Tour|Getting-Started:-Console-Tour]]
+## Tutorial
+* Getting Started: [[Console Tour|Getting-Started:-Console-Tour]]
+* RDF Metadata: [[Tame your RDF with ActiveFedora]]
 
-Frequently asked questions about:
-** [[Disseminators|How do I ...]]
-** [[Nokogiri-Datastreams]]
-** [[External Datastreams]]
-** [[Relationships]]
+## Reference
+* "API Documentation at rubydoc.info":http://rubydoc.info/gems/active-fedora/frames
+* If you're interested in seeing how Hydra / ActiveFedora users have modeled their content, see [[Models-in-the-Wild]] 
 
-You can also find extensive "API Documentation at rubydoc.info":http://rubydoc.info/gems/active-fedora/frames
+## Frequently Asked Questions
+* [[Disseminators|How do I ...]]
+* [[Nokogiri-Datastreams]]
+* [[External Datastreams]]
+* [[Relationships]]
 
-If you're interested in seeing how Hydra / ActiveFedora users have modeled their content, see [[Models-in-the-Wild]] 
-
+## Release Management
 [[Release management process]]
