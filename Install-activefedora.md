@@ -1,0 +1,40 @@
+This Tutorial is known to work with ActiveFedora version 6.0.0.  
+_Please update this wiki to reflect any other versions that have been tested._
+
+# Goals
+* Create a project that has ActiveFedora installed as a dependency
+
+# Steps
+
+### Step 1: Create a new project
+
+To get started, you will create a new folder, set up a Gemfile to install ActiveFedora, and then run bundler.
+
+```text
+mkdir aftest
+cd aftest
+```
+
+### Step 2: Create a Gemfile for the project
+
+Using whichever editor you prefer, create a file (in omtest directory) called Gemfile with the following contents:
+
+```ruby
+source 'http://rubygems.org'
+gem 'active-fedora'
+```
+
+### Step 3: Run bundler
+
+You will need the bundler Gem.  If you don't have it, run `gem install bundler`.
+
+Now run bundler to install the gem:  
+
+```text
+bundle install
+```
+
+You should now be set to use irb to run the following examples.
+
+# Next Step
+Go on to [[Lesson: Define a basic Terminology]] or return to the [[Tame your RDF Metadata with ActiveFedora]] page.
