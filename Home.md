@@ -8,13 +8,13 @@
 
 [[Disseminators|How Do I ...]]
 
-[[Nokogiri-Datastreams]]
+[[XML Metadata Datastreams]]
 
 [[External Datastreams]]
 
 [[Relationships]]
 
-[[ActiveFedora models "in the wild"|Models-in-the-Wild]] 
+[[ActiveFedora Models "In The Wild"|Models-in-the-Wild]] 
 
 [API Documentation at rubydoc.info](http://rubydoc.info/gems/active-fedora/frames)
 
