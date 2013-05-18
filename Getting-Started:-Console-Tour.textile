@@ -35,10 +35,10 @@ h3. Get a copy of hydra-jetty and start it (easiest)
 <pre>
 git clone git://github.com/projecthydra/hydra-jetty.git
 cd hydra-jetty
-java -jar start.jar
+java -jar -XX:MaxPermSize=128m -Xmx256m start.jar
 </pre>
 
-This will start Jetty and spit a bunch of info out onto the console.  Leave that terminal window open and open a new one to play around with ActiveFedora.
+This will start Jetty and spit a bunch of info out onto the console.  Leave that terminal window open and open a new one to play around with ActiveFedora. Note the <code>-XX:MaxPermSize=128m -Xmx256m</code> options are to prevent running out of memory.
 
 h2. Open up the (Rails) Console (or, use irb)
 
