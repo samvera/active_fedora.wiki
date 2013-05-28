@@ -3,7 +3,7 @@
 ### A has_many B / B belongs_to A
 
     class A < ActiveFedora::Base
-      has_many :parts, :property => :is_part_of, :inbound => true, :class_name => 'B'
+      has_many :parts, :property => :is_part_of, :class_name => 'B'
 
     class B < ActiveFedora::Base
       belongs_to :container, :property => :is_part_of, :class_name => 'A'
@@ -23,7 +23,7 @@ A **one-directional isPartOf relationship** from Component -> Item such that a C
 **Item model:**
 
     class Item < ActiveFedora::Base
-      has_many :parts, :property => :is_part_of, :inbound => true, :class_name => 'Component'
+      has_many :parts, :property => :is_part_of, :class_name => 'Component'
     end
 
 ### Examples from Rails console
