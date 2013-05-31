@@ -1,4 +1,4 @@
-## Tutorial
+## Tutorials
 
 **Main Tutorial**: [Dive into Hydra](https://github.com/projecthydra/hydra-head/wiki/Dive-into-Hydra)  
 
