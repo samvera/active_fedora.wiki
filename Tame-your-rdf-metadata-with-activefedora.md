@@ -30,6 +30,7 @@ _Please update this wiki to reflect any other versions that have been tested._
 1. [[Lesson: Use Rails fields_for helper to Create Forms that Edit Complex Nested RDF Graphs]]
 
 Future Work:
+
 1. [[Lesson: Write your RDF into Fedora Datastreams]]
 1. [[Lesson: Make your Terminology aware of RDF Schemas]]
 1. [[Lesson: Parse an Existing RDF File with a Terminology]]
