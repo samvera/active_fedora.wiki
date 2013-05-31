@@ -11,8 +11,8 @@ _Please update this wiki to reflect any other versions that have been tested._
 To get started, you will create a new folder, set up a Gemfile to install ActiveFedora, and then run bundler.
 
 ```text
-mkdir aftest
-cd aftest
+mkdir af-tutorial
+cd af-tutorial
 ```
 
 ### Step 2: Create a Gemfile for the project
