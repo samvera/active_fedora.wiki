@@ -37,4 +37,5 @@ Future Work:
 
 ## Next Steps
 
-If you're using Hydra, return to the [Dive into Hydra](https://github.com/projecthydra/hydra-head/wiki/Dive-into-Hydra) tutorial.
+If you're using Hydra, return to the [Dive into Hydra](https://github.com/projecthydra/hydra-head/wiki/Dive-into-Hydra) tutorial.  
+If you're using XML Metadata, check out the [Tame your XML with OM](https://github.com/projecthydra/om/wiki/Tame-your-XML-with-OM) tutorial.  
