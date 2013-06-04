@@ -27,7 +27,7 @@ We will use a custom Vocabulary and custom predicate to represent the relationsh
 `Question` nodes have predicates mapped for 
 
 * `dc:title`
-* `dc:abstract`
+* `dc:description`
 * any number of `Answer` nodes.  
 
 We will use a custom Vocabulary and custom predicate to represent the relationship between Questions and Answers.
@@ -44,21 +44,25 @@ We will use a custom Vocabulary and custom predicate to represent the relationsh
 Create a file called `member.rb` with this content:
 ```ruby
 require "active-fedora"
-require "questions_vocab"
+require "./vocabularies/questions_vocab"
+require  "./question.rb"
 class Member
   include ActiveFedora::RdfObject
+  rdf_type "http://xmlns.com/foaf/0.1/Person"
   map_predicates do |map|
     map.nick(in: RDF::FOAF)
     map.givenName(in: RDF::FOAF)
     map.familyName(in: RDF::FOAF)
-    map.questions(to: "askedQuestion", in: QuestionsVocab)
+    map.questions(to: "askedQuestion", in: QuestionsVocab, class_name: "Question")
   end
 end
 ```
 
 Also create a file called `questions_vocab.rb` with this content:
 ```ruby
-class QuestionsVocab < Vocabulary("http://example.com/ontologies/QuestionsAndAnswers/0.1/")
+class QuestionsVocab < RDF::Vocabulary("http://example.com/ontologies/QuestionsAndAnswers/0.1/")
+  property :Question
+  property :Answer  
   property :askedQuestion
   property :hasAnswer
 end
@@ -76,12 +80,14 @@ Define the `Question` class as an RDF Type
 
 ```ruby
 require "active-fedora"
-require "questions_vocab"
+require "./vocabularies/questions_vocab"
+require  "./answer.rb"
 class Question
   include ActiveFedora::RdfObject
+  rdf_type QuestionsVocab.Question
   map_predicates do |map|
     map.title(in: RDF::DC)
-    map.abstract(in: RDF::DC)
+    map.description(in: RDF::DC)
     map.answers(to: "hasAnswer", in: QuestionsVocab)
   end
 end
@@ -117,23 +123,61 @@ member.questions.build
 member.questions[1].title = "Why am I doing this?"
  => "Why am I doing this?" 
 puts member.graph.dump(:ntriples)
+_:g70156507847280 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
 _:g70156507847280 <http://xmlns.com/foaf/0.1/nick> "thenick" .
 _:g70156507847280 <http://xmlns.com/foaf/0.1/givenName> "Julius" .
 _:g70156507847280 <http://xmlns.com/foaf/0.1/familyName> "Caesar" .
 _:g70156507847280 <http://example.com/ontologies/QuestionsAndAnswers/0.1/askedQuestion> _:g70276150989740 .
 _:g70156507847280 <http://example.com/ontologies/QuestionsAndAnswers/0.1/askedQuestion> _:g70276151434180 .
+_:g70276150989740 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ontologies/QuestionsAndAnswers/0.1/Question> .
 _:g70276150989740 <http://purl.org/dc/terms/title> "What's the difference between rdf:value and rdf:property?" .
+_:g70276151434180 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ontologies/QuestionsAndAnswers/0.1/Question> .
 _:g70276151434180 <http://purl.org/dc/terms/title> "Why am I doing this?" .
  => nil 
- ```
+```
 
 Now we need to create the `Answer` RDF Type and make Questions point at it, just like Members point at the `Question` RDF Type
 
 ## Step: Define the Answer RDF Type
 
+```ruby
+require "active-fedora"
+require "./vocabularies/questions_vocab"
+class Answer
+  include ActiveFedora::RdfObject
+  rdf_type QuestionsVocab.Answer
+  map_predicates do |map|
+    map.description(in: RDF::DC)
+  end
+end
+```
+
+And update `Question.rb` to specify a `class_name` for the `.answers` predicate.
+
+```ruby
+map.answers(to: "hasAnswer", in: QuestionsVocab, class_name: "Answer")
+```
+
+Now play around in the console
 
 
+```
+require "./member.rb"
+member = Member.new(RDF::Graph.new)
+member.questions.build
+member.questions.first.answers.build
+member.questions.first.answers.first.description = "Because I said so."
+puts member.graph.dump(:ntriples)
+_:g70335216387980 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
+_:g70335216387980 <http://example.com/ontologies/QuestionsAndAnswers/0.1/askedQuestion> _:g70335218352900 .
+_:g70335218352900 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ontologies/QuestionsAndAnswers/0.1/Question> .
+_:g70335218352900 <http://example.com/ontologies/QuestionsAndAnswers/0.1/hasAnswer> _:g70335232184940 .
+_:g70335232184940 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ontologies/QuestionsAndAnswers/0.1/Answer> .
+_:g70335232184940 <http://purl.org/dc/terms/description> "Because I said so." .
+ => nil 
+```
 
+Huzzah.
 
 # Next Step
 Go on to [[Lesson: Using Rails Nested Attributes behavior modify Nested Nodes]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
