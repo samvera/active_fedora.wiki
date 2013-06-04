@@ -11,15 +11,30 @@ These features are designed to follow the pattern established by the _nested att
 
 ### Members
 
-`Member` nodes will represent people/users who have nicknames, givenName and familyName. That information will be expressed using FOAF.  Members also have any number of `Question` nodes.  We will use the Fedora Relationships Ontology to express the relationship between Members and Questions.
+`Member` nodes will represent people/users.  We will map predicates for
+
+* `foaf:nickname`
+* `foaf:givenName`
+* `foaf:familyName`
+* any number of `Question` nodes
+ 
+That information will be expressed using FOAF.  Members also have any number of `Question` nodes.  
+
+We will use a custom Vocabulary and custom predicate to represent the relationship between Members and Questions.
 
 ### Questions
 
-`Question` nodes have dc:title, dc:abstract, and any number of `Answer` nodes.  We will use a custom Vocabulary and custom predicate to represent the relationship between Questions and Answers.
+`Question` nodes have predicates mapped for 
+
+* `dc:title`
+* `dc:abstract`
+* any number of `Answer` nodes.  
+
+We will use a custom Vocabulary and custom predicate to represent the relationship between Questions and Answers.
 
 ### Answers
 
-`Answer` nodes just have an rdf:value
+`Answer` nodes just have an `rdf:value`
 
 
 # Steps
@@ -72,17 +87,53 @@ class Question
 end
 ```
 
-Then update the `Member` class to make its `question` predicate point to `Questionq nodes.
+Then update the `Member` class to make its `question` predicate point to `Question` nodes.
 
-in member.rb, update the line with `map.questions` to look like this:
+in `member.rb`, update the line with `map.questions` to look like this:
 ```ruby
 map.questions(to: "askedQuestion", in: QuestionsVocab, class_name: Question)
 ```
 
+By passing the `class_name: Question` argument into the `answers` predicate mapping, we are saying that calling `.answers` on `Member` nodes should always return `Question` nodes when you use it to query the graph.  It also means that calling `.answers.build` will create a new `Question` node and insert it into the member node's `.answers`.  
+
+```
+require "./member.rb"
+member = Member.new(RDF::Graph.new)
+ => #<Member:0x007f9d2d868630 @graph=#<RDF::Graph:0x3fce96c2375c(default)>, @rdf_subject=#<RDF::Node:0x3fce95ba9a70(_:g70156507847280)>> 
+member.nick = "thenick"
+ => "thenick" 
+member.givenName = "Julius"
+ => "Julius" 
+member.familyName = "Caesar"
+ => "Caesar" 
+member.questions 
+ => []
+member.questions.build
+ => #<Question:0x007fd4e2080fc0 @graph=#<RDF::Graph:0x3fea7159cfcc(default)>, @rdf_subject=#<RDF::Node:0x3fea710413ac(_:g70276150989740)>> 
+member.questions.first.title = "What's the difference between rdf:value and rdf:property?"
+ => "What's the difference between rdf:value and rdf:property?" 
+member.questions.build
+ => #<Question:0x007fd4e215af18 @graph=#<RDF::Graph:0x3fea7159cfcc(default)>, @rdf_subject=#<RDF::Node:0x3fea710adbc4(_:g70276151434180)>> 
+member.questions[1].title = "Why am I doing this?"
+ => "Why am I doing this?" 
+puts member.graph.dump(:ntriples)
+_:g70156507847280 <http://xmlns.com/foaf/0.1/nick> "thenick" .
+_:g70156507847280 <http://xmlns.com/foaf/0.1/givenName> "Julius" .
+_:g70156507847280 <http://xmlns.com/foaf/0.1/familyName> "Caesar" .
+_:g70156507847280 <http://example.com/ontologies/QuestionsAndAnswers/0.1/askedQuestion> _:g70276150989740 .
+_:g70156507847280 <http://example.com/ontologies/QuestionsAndAnswers/0.1/askedQuestion> _:g70276151434180 .
+_:g70276150989740 <http://purl.org/dc/terms/title> "What's the difference between rdf:value and rdf:property?" .
+_:g70276151434180 <http://purl.org/dc/terms/title> "Why am I doing this?" .
+ => nil 
+ ```
+
+Now we need to create the `Answer` RDF Type and make Questions point at it, just like Members point at the `Question` RDF Type
 
 ## Step: Define the Answer RDF Type
 
 
 
+
+
 # Next Step
-Go on to [[Lesson]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
+Go on to [[Lesson: Using Rails Nested Attributes behavior modify Nested Nodes]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
