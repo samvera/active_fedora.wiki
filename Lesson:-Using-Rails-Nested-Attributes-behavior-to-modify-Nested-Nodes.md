@@ -212,4 +212,4 @@ _:g70350722348680 <http://purl.org/dc/terms/description> "The Provided Value" .
 ```
 
 # Next Step
-Go on to [[Lesson]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
+Go on to [[Lesson: Use Rails fields_for helper to Create Forms that Edit Complex Nested RDF Graphs]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
