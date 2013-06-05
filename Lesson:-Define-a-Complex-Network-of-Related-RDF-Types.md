@@ -1,4 +1,10 @@
-This lesson is known to work with active-fedora version 6.1.1.   
+**This lesson ONLY WORKS with a PRERELASE copy of active-fedora.**  
+To try these features, you need to make your Gemfile point to the `rdf_nested_attributes` branch of active-fedora.  To do that, put the following in your Gemfile:
+
+```ruby
+gem 'active-fedora', git: "git@github.com:projecthydra/active_fedora.git", branch: "rdf_nested_attributes"
+```
+ 
 _Please update this wiki to reflect any other versions that have been tested._
 
 # Goals
