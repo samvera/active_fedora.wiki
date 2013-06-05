@@ -4,9 +4,6 @@ _Please update this wiki to reflect any other versions that have been tested._
 # Goals
 * Create Rails forms for editing nested nodes
 
-# Explanation
-
-
 # Steps
 
 ## Step: Watch the RailsCast on nested forms
