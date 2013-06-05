@@ -57,7 +57,9 @@ end
 
 ## Step: Build a Graph from a Hash using `.attributes=`
 
-Here's the Hash that we will use to create a Member with one Question that has 2 answers.  
+The real utitlity of nestes attributes behavior is that you can pass whole Hashes of attributes and sub-nodes into a Node.
+
+For example, here's a Hash that we can use to create a Member with one Question that has 2 answers.  
 ```ruby
 {
   member: {
@@ -98,13 +100,116 @@ params = {
   }
 }
 member.attributes = params[:member]
-member.graph.dump(:ntriples)
+puts member.graph.dump(:ntriples)
 ```
 
 ## Step: Build multiple nodes in a graph by passing an Array of Hashes into `.attributes=`
 
 In the previous step, the value of `questions_attributes` was a Hash and `answers_attributes` was an Array.  This highlights the fact that you can either pass attributes to a _single_ associated node by using a single Hash in one of your `_attributes` keys, or you can pass attributes to _multiple_ associated nodes by using an Array of Hashes in one of the `_attributes` keys.
 
+## Build sub-nodes from Strings uing `.attributes=`
+
+In the console
+```
+require "./member.rb"
+member = Member.new(RDF::Graph.new)
+member.attributes = {questions_attributes:"What's my question?"}
+puts member.graph.dump(:ntriples)
+_:g70249387018280 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
+_:g70249387018280 <http://example.com/ontologies/QuestionsAndAnswers/0.1/askedQuestion> _:g70249388263360 .
+_:g70249388263360 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ontologies/QuestionsAndAnswers/0.1/Question> .
+_:g70249388263360 <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> "What's my question?" .
+ => nil 
+```
+
+Notice that it built a Question node for you and added the text we provided into that node. It uses the rdf:value predicate to put your string into the graph.  In the next step, we will look at how to customize where the value is written.  For now, we're just looking at the fact that the nested attributes behavior knows to build nodes for you when you give it a String value.
+
+Below are some other examples of how you can use this feature to add nodes to the graph.
+
+You can call the polymorphic _attributes methods
+
+```ruby
+member.question_attributes = "What is a polymorphic method?"
+```
+
+... or you can use Hashes of values ...
+
+
+```ruby
+params = {
+  member: 
+  nick: "thenick"
+  question_attributes: "What's my question?"
+}
+member.attributes = params[:member]
+```
+
+You can also mix & match.  
+```ruby
+params = {
+  member: 
+  nick: "thenick",
+  question_attributes: {
+    title: "What's my question?",
+    answer_attributes: "It doesn't matter."
+  }
+}
+member.attributes = params[:member]
+```
+
+## Step: Change the default write point for values passed into nested attributes
+
+As you saw in the previous step, when you pass a String value into a nested attribute, the code is smart enough to know that it should build a node for you.  By default, it will use the rdf:value predicate to assert your String within the node it created.  You can change this by overriding `default_write_point_for_values` on the class.
+
+In `question.rb`, add this method definition to the Question class.  Make sure it's outside of the `map_predicates` block, .
+```ruby
+def default_write_point_for_values
+  [:title]
+end
+```
+
+Now create a Question on the console using the nested attributes behavior.
+
+```
+require "./member.rb"
+member = Member.new(RDF::Graph.new)
+member.attributes = {questions_attributes:"What's my question?"}
+member.questions.first.title
+# => ["What's my question?"]
+puts member.graph.dump(:ntriples)
+_:g70118938931980 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
+_:g70118938931980 <http://example.com/ontologies/QuestionsAndAnswers/0.1/askedQuestion> _:g70118936714080 .
+_:g70118936714080 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ontologies/QuestionsAndAnswers/0.1/Question> .
+_:g70118936714080 <http://purl.org/dc/terms/title> "What's my question?" .
+ => nil 
+```
+
+Because we specified `default_write_point_for_values` to use the the mapped :title predicate, the automatically-built Question node uses the dc:title predicate to assert the String value we provided.
+
+You can also set the `default_write_point_for_values` to be multiple nodes deep.
+
+For the sake of the example, let's say that you want Member nodes to get auto-built with a Question & Answer, putting your string into the answer's description. To do this, add these lines to `member.rb`:
+```
+def default_write_point_for_values
+  [:questions, :answers, :description]
+end
+```
+
+Now in the console, create a Member node and set its attributes with a String
+```
+require "./member.rb"
+member = Member.new(RDF::Graph.new)
+member.attributes = "The Provided Value"
+member.questions.first.answers.first.description
+# => ["The Provided Value"]
+puts member.graph.dump(:ntriples)
+_:g70350722556420 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
+_:g70350722556420 <http://example.com/ontologies/QuestionsAndAnswers/0.1/askedQuestion> _:g70350710431760 .
+_:g70350710431760 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ontologies/QuestionsAndAnswers/0.1/Question> .
+_:g70350710431760 <http://example.com/ontologies/QuestionsAndAnswers/0.1/hasAnswer> _:g70350722348680 .
+_:g70350722348680 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ontologies/QuestionsAndAnswers/0.1/Answer> .
+_:g70350722348680 <http://purl.org/dc/terms/description> "The Provided Value" .
+```
 
 # Next Step
 Go on to [[Lesson]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
