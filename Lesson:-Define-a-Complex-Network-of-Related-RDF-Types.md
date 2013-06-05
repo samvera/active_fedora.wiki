@@ -180,4 +180,4 @@ _:g70335232184940 <http://purl.org/dc/terms/description> "Because I said so." .
 Huzzah.
 
 # Next Step
-Go on to [[Lesson: Using Rails Nested Attributes behavior modify Nested Nodes]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
+Go on to [[Lesson: Using Rails Nested Attributes behavior to modify Nested Nodes]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
