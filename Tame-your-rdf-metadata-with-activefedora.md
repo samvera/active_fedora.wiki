@@ -28,7 +28,7 @@ _Please update this wiki to reflect any other versions that have been tested._
 
 New (pre-release!) Features:  
 
-1. [[Lesson: Using Rails Nested Attributes behavior modify Nested Nodes]]
+1. [[Lesson: Using Rails Nested Attributes behavior to modify Nested Nodes]]
 1. [[Lesson: Use Rails fields_for helper to Create Forms that Edit Complex Nested RDF Graphs]]
 
 Unfinished Lessons:
