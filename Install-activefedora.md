@@ -37,5 +37,5 @@ bundle install
 You should now be set to use irb to run the following examples.
 
 # Next Step
-If you're doing the OM XML Tutorial, proceed to [[Lesson: Define a basic Terminology]]   
-If you're doing the RDF ActiveFedora tutorial, proceed to [[Lesson: Use RDF to represent flat metadata like Dublin Core]]
+If you're doing the **OM XML Tutorial**, proceed to [[Lesson: Define a basic Terminology]]   
+If you're doing the **RDF ActiveFedora Tutorial**, proceed to [[Lesson: Use RDF to represent flat metadata like Dublin Core]]
