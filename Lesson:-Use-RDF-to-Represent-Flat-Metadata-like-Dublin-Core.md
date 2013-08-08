@@ -23,13 +23,14 @@ Then create a file called `lib/rdf_types/dublin_core_asset.rb` and put the follo
 
 ```ruby
 class DublinCoreAsset
-  include ActiveFedora::RdfObject
-  map_predicates do
+  include ActiveFedora::RdfObject 
+  map_predicates do |map|
     map.title(in: RDF::DC)
     map.creator(in: RDF::DC)
     map.contributor(in: RDF::DC)
     map.date(in: RDF::DC)
     map.subject(in: RDF::DC)
+    map.relation(in: RDF::DC)
   end
 end
 ```
