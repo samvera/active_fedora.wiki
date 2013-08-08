@@ -37,4 +37,5 @@ bundle install
 You should now be set to use irb to run the following examples.
 
 # Next Step
-Go on to [[Lesson: Define a basic Terminology]] or return to the [[Tame your RDF Metadata with ActiveFedora]] page.
+If you're doing the OM XML Tutorial, proceed to [[Lesson: Define a basic Terminology]]   
+If you're doing the RDF ActiveFedora tutorial, proceed to [[Lesson: Use RDF to represent flat metadata like Dublin Core]]
