@@ -1,3 +1,5 @@
+*This article is out of date. Instead use: https://github.com/projecthydra/hydra/wiki/Dive-into-Hydra and https://github.com/projecthydra/om/wiki/Tame-your-XML-with-OM *
+
 h1. Using OM for XML-based Metadata
 
 This document is about working with (Active)Fedora datastreams with XML content.  OM (Opinionated Metadata) allows you to define a “terminology” to ease translation between XML and ruby objects.
@@ -314,6 +316,5 @@ One further option, is to use :type to differentiate between terms that are sear
 The string term, would take an xml node like &lt;string&gt; and create a solr field called string_t with the node's text.  Likewise, date would create a solr field called date_dt from the &lt;date&gt; node, as well as boolean_b from the &lt;boolean&gt; node.
 
 The mapping of types to their solr fields is defined the "DefaultMapper":https://github.com/projecthydra/solrizer/blob/master/lib/solrizer/field_mapper.rb of Solrizer.  However, this is easily overridden if you require different kinds of mappings.  For more information, consult the documentation on the Solrizer gem.
-
 
 
