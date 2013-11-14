@@ -1,4 +1,4 @@
-*This article is out of date. Instead use: https://github.com/projecthydra/hydra/wiki/Dive-into-Hydra and https://github.com/projecthydra/om/wiki/Tame-your-XML-with-OM *
+<b>This article is out of date. Instead use: https://github.com/projecthydra/hydra/wiki/Dive-into-Hydra and https://github.com/projecthydra/om/wiki/Tame-your-XML-with-OM</b>
 
 h1. Using OM for XML-based Metadata
 
