@@ -377,4 +377,4 @@ Notice that properties and DC have been loaded as ActiveFedora::Datastream, RELS
 
 h2.  Where to Find More Information
 
-You can examine the files in lib/active_fedora/samples to learn more about how to define ActiveFedora models and OM-based datastreams.  We also suggest you read about OM-based [[Nokogiri Datastreams]] to learn about manipulating XML contained in datastreams.
+You can examine the files in lib/active_fedora/samples to learn more about how to define ActiveFedora models and OM-based datastreams.  We also suggest you read "Tame your XML with OM":https://github.com/projecthydra/om/wiki/Tame-your-XML-with-OM to learn about manipulating XML contained in datastreams.
