@@ -12,8 +12,6 @@ The most current tutorial, which is actively maintained, is within the [Dive int
 
 [[Disseminators|How Do I ...]]
 
-[[XML Metadata Datastreams]]
-
 [[External Datastreams]]
 
 [[Relationships]]
