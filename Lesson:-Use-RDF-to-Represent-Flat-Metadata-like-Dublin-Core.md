@@ -48,11 +48,13 @@ require "./lib/rdf_types/dublin_core_asset"
 
 Now create a new DublinCoreAsset node and inspect its graph. **Note:** Currently, the ActiveFedora::RDFObject module doesn't automatically initialize an empty graph for you, so you have to create one and pass it into DublinCoreAsset.new
 ```
-asset = DublinCoreAsset.new(RDF::Graph.new)
- => #<DublinCoreAsset:0x007fbc128f9be0 @graph=#<RDF::Graph:0x3fde0947b388(default)>, @rdf_subject=#<RDF::Node:0x3fde0947cddc(_:g70222870990300)>>
-puts asset.graph.dump(:ntriples)
+graph = RDF::Graph.new
+subject = RDF::URI('http://example.com/1234')
+asset = DublinCoreAsset.new(graph, subject)
+ => #<DublinCoreAsset:0x007fbc128f9be0 @graph=#<RDF::Graph:0x3fde0947b388(default)>, @rdf_subject=#<RDF::URI:0x3fd66da75d7c URI:http://example.com/1234>>
+puts graph.dump(:ntriples)
 
- => nil 
+ => nil
 ```
 
 We haven't added any assertions into the graph yet, so we got an empty string when we dumped it.  Now let's add some assertions.
@@ -71,12 +73,12 @@ asset.title
 
 Now look at the graph again
 ```
-puts asset.graph.dump(:ntriples)
-_:g70222870990300 <http://purl.org/dc/terms/title> "My title" .
+puts graph.dump(:ntriples)
+<http://example.com/1234> <http://purl.org/dc/terms/title> "My title" .
  => nil 
 ```
 
-Now there's an assertion that our node (identified by the auto-generated id `_:g70222870990300` in this example) has a dc:title that is the String literal "My title".
+Now there's an assertion that our node (identified by `<http://example.com/1234>` in this example) has a dc:title that is the String literal "My title".
 
 Add some more assertions and then look at the graph again.
 
@@ -90,12 +92,12 @@ asset.contributor << "Sgt Labdirector"
 asset.subject = ["repositories", "small data"]
  => ["repositories", "small data"] 
 puts asset.graph.dump(:ntriples)
-_:g70222870990300 <http://purl.org/dc/terms/title> "My title" .
-_:g70222870990300 <http://purl.org/dc/terms/creator> "Sally Creator" .
-_:g70222870990300 <http://purl.org/dc/terms/contributor> "Billy Contributor" .
-_:g70222870990300 <http://purl.org/dc/terms/contributor> "Sgt Labdirector" .
-_:g70222870990300 <http://purl.org/dc/terms/subject> "repositories" .
-_:g70222870990300 <http://purl.org/dc/terms/subject> "small data" .
+<http://example.com/1234> <http://purl.org/dc/terms/title> "My title" .
+<http://example.com/1234> <http://purl.org/dc/terms/creator> "Sally Creator" .
+<http://example.com/1234> <http://purl.org/dc/terms/contributor> "Billy Contributor" .
+<http://example.com/1234> <http://purl.org/dc/terms/contributor> "Sgt Labdirector" .
+<http://example.com/1234> <http://purl.org/dc/terms/subject> "repositories" .
+<http://example.com/1234> <http://purl.org/dc/terms/subject> "small data" .
  => nil 
 ```
 
