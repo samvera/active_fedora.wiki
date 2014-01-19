@@ -1,8 +1,8 @@
 ## Tutorials
 
-**Main Tutorial**: [Dive into Hydra](https://github.com/projecthydra/hydra-head/wiki/Dive-into-Hydra)  
+**Main Tutorial**: [Dive into Hydra](https://github.com/projecthydra/hydra/wiki/Dive-into-Hydra)  
 
-The most current tutorial, which is actively maintained, is within the [Dive into Hydra](https://github.com/projecthydra/hydra-head/wiki/Dive-into-Hydra) tutorial.  We recommend going through that whole tutorial, but the main info about using ActiveFedora is in the lesson titled **Define a Book Model**
+The most current tutorial, which is actively maintained, is within the [Dive into Hydra](https://github.com/projecthydra/hydra/wiki/Dive-into-Hydra) tutorial.  We recommend going through that whole tutorial, but the main info about using ActiveFedora is in the lesson titled **Define a Book Model**
 
 **Other Tutorials**:   
 * [[Tame your RDF Metadata with ActiveFedora]]  
