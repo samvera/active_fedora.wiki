@@ -1,19 +1,7 @@
-**This lesson ONLY WORKS with a PRERELASE copy of active-fedora.**  
-To try these features, you need to make your Gemfile point to the `rdf_nested_attributes` branch of active-fedora.  To do that, put the following in your Gemfile:
-
-```ruby
-gem 'active-fedora', git: "git@github.com:projecthydra/active_fedora.git", branch: "rdf_nested_attributes"
-```
- 
-_Please update this wiki to reflect any other versions that have been tested._
-
-# Goals
-* 
-
 # Explanation
-The next few lessons will show ways to work with complex networks of related RDF Types.  You may need these features in order to work with RDF content like MADS metadata, which specifies deep trees of linked data structures, or you may need it to work with your own custom networks of linked content.  
+This lesson will show ways to work with complex networks of related RDF Types.  You may need these features in order to work with RDF content like MADS metadata, which specifies deep trees of linked data structures, or you may need it to work with your own custom networks of linked content.  
 
-These features are designed to follow the pattern established by the _nested attributes_ behaviors in Rails (aka. ActiveRedord/ActiveModel) In order to align with existing tutorials and documentation on the Rails nested attributes behaviors, we will create RDF Types representing `Member`, `Question`, and `Answer` nodes.  
+These features are designed to follow the pattern established by the _nested attributes_ behaviors in Rails (aka. ActiveRecord) In order to align with existing tutorials and documentation on the Rails nested attributes behaviors, we will create RDF Types representing `Member`, `Question`, and `Answer` nodes.  
 
 ### Members
 
