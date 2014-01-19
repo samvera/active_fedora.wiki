@@ -1,4 +1,4 @@
-Sometimes it is enough to fill in a string containing a date for the created_date, but in this case, let's say we want to actually works with date objects
+Sometimes it is enough to fill in a string containing a date for the created_date, but in this case, let's say we want to actually works with date objects. We can declare the type of a field by giving the field a block that asserts the type is `:date`:
 
 
 ```ruby
@@ -7,8 +7,8 @@ class DublinCoreAsset
   include ActiveFedora::RdfObject 
   map_predicates do |map|
     map.title(in: RDF::DC)
-    map.created(in: RDF::DC) do |field|
-      field.type :date
+    map.created(in: RDF::DC) do |f|
+      f.type :date
     end
     #...
   end
