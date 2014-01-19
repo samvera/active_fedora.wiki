@@ -59,3 +59,6 @@ asset = DublinCoreAsset.new(graph, subject)
 <http://example.com/1234> <http://projecthdyra.org/images#color_depth> "32bit" .
 => nil
 ```
+
+# Next Step
+Go on to [[Lesson: Using typed predicates in your models]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
