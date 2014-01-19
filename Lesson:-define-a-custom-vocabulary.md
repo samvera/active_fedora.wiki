@@ -61,4 +61,4 @@ asset = DublinCoreAsset.new(graph, subject)
 ```
 
 # Next Step
-Go on to [[Lesson: Using typed predicates in your models]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
+Go on to [[Lesson: Define a Complex Network of Related RDF Types]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
