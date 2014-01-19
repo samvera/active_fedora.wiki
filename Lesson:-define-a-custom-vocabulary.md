@@ -17,3 +17,45 @@ ImageVocabulary.height
 => #<RDF::URI:0x3fe828f1dee8 URI:http://projecthdyra.org/images#height>
 ```
 
+Let's add these properties to our class:
+```ruby
+class DublinCoreAsset
+  include ActiveFedora::RdfObject 
+  map_predicates do |map|
+    map.title(in: RDF::DC)
+    map.creator(in: RDF::DC)
+    map.contributor(in: RDF::DC)
+    map.date(in: RDF::DC)
+    map.subject(in: RDF::DC)
+    map.relation(in: RDF::DC)
+    map.height(in: ImageVocabulary)
+    map.width(in: ImageVocabulary)
+    map.color_depth(in: ImageVocabulary)
+  end
+end
+```
+
+Then when we instantiate the DublinCoreAsset, we can assign values to the properties:
+
+```ruby
+graph = RDF::Graph.new
+=> #<RDF::Graph:0x3fe8298e01c4(default)>
+subject = RDF::URI('http://example.com/1234')
+=> #<RDF::URI:0x3fe82995c01c URI:http://example.com/1234>
+asset = DublinCoreAsset.new(graph, subject)
+=> #<DublinCoreAsset:0x007fd0532c9658 @graph=#<RDF::Graph:0x3fe8298e01c4(default)>, @rdf_subject=#<RDF::URI:0x3fe82995c01c URI:http://example.com/1234>>
+>> asset.title="A picture of a waterfall"
+=> "A picture of a waterfall"
+>> asset.height = "1028px"
+=> "1028px"
+>> asset.width = "800px"
+=> "800px"
+>> asset.color_depth = "32bit"
+=> "32bit"
+>> puts asset.graph.dump(:ntriples)
+<http://example.com/1234> <http://purl.org/dc/terms/title> "A picture of a waterfall" .
+<http://example.com/1234> <http://projecthdyra.org/images#height> "1028px" .
+<http://example.com/1234> <http://projecthdyra.org/images#width> "800px" .
+<http://example.com/1234> <http://projecthdyra.org/images#color_depth> "32bit" .
+=> nil
+```
