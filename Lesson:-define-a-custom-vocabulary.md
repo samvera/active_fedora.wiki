@@ -10,3 +10,10 @@ class ImageVocabulary < RDF::Vocabulary("http://projecthdyra.org/images#")
 end
 ```
 
+Now you can see that each of these properties resolves to a URI:
+
+```ruby
+ImageVocabulary.height
+=> #<RDF::URI:0x3fe828f1dee8 URI:http://projecthdyra.org/images#height>
+```
+
