@@ -1,14 +1,3 @@
-**This lesson ONLY WORKS with a PRERELASE copy of active-fedora.**  
-To try these features, you need to make your Gemfile point to the `rdf_nested_attributes` branch of active-fedora.  To do that, put the following in your Gemfile:
-
-```ruby
-gem 'active-fedora', git: "git@github.com:projecthydra/active_fedora.git", branch: "rdf_nested_attributes"
-```
- 
-_Please update this wiki to reflect any other versions that have been tested._
-
-# Goals
-
 # Explanation
 Rails has a particular pattern for updating objects across associations.  For example, if I have a web form for editing a Member object and the form allows me to create/update Questions and Answers belonging to that Member, I can update the Member and any/all of its Questions and Answers with a single Hash (ie. a single set of POST parameters).   In Rails, this is called "nested attributes" behavior.  If you read the existing documentation for nested attributes in ActiveRecord, you will find that our RDF Nodes behave in similar ways.
 
