@@ -74,3 +74,8 @@ Solrizer gives us some macros that help build the appropriate shortcuts:
 * `:symbol`
   * _ssim
 * and others. See https://github.com/projecthydra/solrizer/blob/master/lib/solrizer/default_descriptors.rb
+
+
+
+# Next Step
+Go on to [[Lesson: using typed predicates in your models]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
