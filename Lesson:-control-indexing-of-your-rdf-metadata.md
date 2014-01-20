@@ -58,6 +58,8 @@ The last characters are:
 * i = if present, index this field (for searching)
 * m = if present, multivalued (can't sort on multivalued fields)
 
+See https://github.com/projecthydra/active_fedora/blob/master/lib/generators/active_fedora/config/solr/templates/solr_conf/conf/schema.xml#L13-L152 for an exhaustive list.
+
 Solrizer gives us some macros that help build the appropriate shortcuts:
 * `:stored_searchable`
   * _tesim - for strings or text fields
