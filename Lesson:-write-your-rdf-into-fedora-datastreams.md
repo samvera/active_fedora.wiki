@@ -37,3 +37,7 @@ m.inspect
 m.title
 => "One Hundred Years of Solitude"
 ```
+
+
+# Next Step
+Go on to [[Lesson: Control Indexing of your RDF metadata]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
