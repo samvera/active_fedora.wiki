@@ -35,7 +35,7 @@ Unfinished Lessons:
 1. [[Lesson: Write your RDF into Fedora Datastreams]]
 1. [[Lesson: Control Indexing of your RDF metadata]]
 1. [[Lesson: Using typed predicates in your models]]
-1. [[Lesson: Make your Terminology aware of RDF Schemas]]
+1. [[Lesson: Using RDF lists]]
 1. [[Lesson: Parse an Existing RDF File with a Terminology]]
 
 ## Next Steps
