@@ -37,4 +37,4 @@ asset = MyObj.new.descMetadata
 As you see, the created attribute is in solr with a suffix of `_dtsim`, where the `dt` represents date, and not a string literal.  
 
 # Next Step
-Go on to [[Lesson%3A-Define-a-Complex-Network-of-Related-RDF-Types]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
+Go on to [[Lesson%3A-Using RDF Lists]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
