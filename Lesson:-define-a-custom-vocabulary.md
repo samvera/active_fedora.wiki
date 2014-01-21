@@ -1,9 +1,9 @@
 A custom vocabulary is simply a namespace and a set of terms.  We encode these into a Ruby class so they are useable by the RDF.rb gem.
 
-We'll start out by defining a vocabulary about images.  We'll give it the namespace "http://projecthdyra.org/images#".  We'll give it three terms: "height", "width", and "color_depth".
+We'll start out by defining a vocabulary about images.  We'll give it the namespace "http://projecthydra.org/images#".  We'll give it three terms: "height", "width", and "color_depth".
 
 ```ruby
-class ImageVocabulary < RDF::Vocabulary("http://projecthdyra.org/images#")
+class ImageVocabulary < RDF::Vocabulary("http://projecthydra.org/images#")
   property :height
   property :width
   property :color_depth
@@ -14,7 +14,7 @@ Now you can see that each of these properties resolves to a URI:
 
 ```ruby
 ImageVocabulary.height
-=> #<RDF::URI:0x3fe828f1dee8 URI:http://projecthdyra.org/images#height>
+=> #<RDF::URI:0x3fe828f1dee8 URI:http://projecthydra.org/images#height>
 ```
 
 Let's add these properties to our class:
@@ -54,9 +54,9 @@ asset = DublinCoreAsset.new(graph, subject)
 => "32bit"
 >> puts asset.graph.dump(:ntriples)
 <http://example.com/1234> <http://purl.org/dc/terms/title> "A picture of a waterfall" .
-<http://example.com/1234> <http://projecthdyra.org/images#height> "1028px" .
-<http://example.com/1234> <http://projecthdyra.org/images#width> "800px" .
-<http://example.com/1234> <http://projecthdyra.org/images#color_depth> "32bit" .
+<http://example.com/1234> <http://projecthydra.org/images#height> "1028px" .
+<http://example.com/1234> <http://projecthydra.org/images#width> "800px" .
+<http://example.com/1234> <http://projecthydra.org/images#color_depth> "32bit" .
 => nil
 ```
 
