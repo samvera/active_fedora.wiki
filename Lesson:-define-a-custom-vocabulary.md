@@ -1,6 +1,14 @@
 A custom vocabulary is simply a namespace and a set of terms.  We encode these into a Ruby class so they are useable by the RDF.rb gem.
 
-We'll start out by defining a vocabulary about images.  We'll give it the namespace "http://projecthydra.org/images#".  We'll give it three terms: "height", "width", and "color_depth".
+We'll start out by defining a vocabulary about images.
+
+Create a lib directory called `rdf_vocabularies`
+
+```
+mkdir lib/rdf_vocabularies
+```
+
+Then create a file in rdf_vocabularies called image.rb. We'll give it the namespace "http://projecthydra.org/images#".  We'll give it three terms: "height", "width", and "color_depth".
 
 ```ruby
 class ImageVocabulary < RDF::Vocabulary("http://projecthydra.org/images#")
