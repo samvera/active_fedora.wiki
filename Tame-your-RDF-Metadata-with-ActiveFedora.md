@@ -24,17 +24,14 @@ _Please update this wiki to reflect any other versions that have been tested._
 1. [[Lesson: Use RDF to represent flat metadata like Dublin Core]]
 1. [[Lesson: Define a custom Vocabulary]]
 1. [[Lesson: Define a Complex Network of Related RDF Types]]
-
-New (pre-release!) Features:  
-
 1. [[Lesson: Using Rails Nested Attributes behavior to modify Nested Nodes]]
 1. [[Lesson: Use Rails fields_for helper to Create Forms that Edit Complex Nested RDF Graphs]]
-
-Unfinished Lessons:
-
 1. [[Lesson: Write your RDF into Fedora Datastreams]]
 1. [[Lesson: Control Indexing of your RDF metadata]]
 1. [[Lesson: Using typed predicates in your models]]
+
+Unfinished Lessons:
+
 1. [[Lesson: Using RDF lists]]
 1. [[Lesson: Parse an Existing RDF File with a Terminology]]
 
