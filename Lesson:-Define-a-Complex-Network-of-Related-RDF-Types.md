@@ -87,7 +87,6 @@ Define the `Question` class as an RDF Type
 ```ruby
 require "active-fedora"
 require "./vocabularies/questions_vocab"
-require  "./answer.rb"
 class Question
   include ActiveFedora::RdfObject
   rdf_type QuestionsVocab.Question
@@ -106,9 +105,12 @@ in `member.rb`, update the line with `map.questions` to look like this:
 map.questions(to: "askedQuestion", in: QuestionsVocab, class_name: Question)
 ```
 
+Note that instead of using the "Question", we're now using our Question class that we created above.
+
 By passing the `class_name: Question` argument into the `answers` predicate mapping, we are saying that calling `.answers` on `Member` nodes should always return `Question` nodes when you use it to query the graph.  It also means that calling `.answers.build` will create a new `Question` node and insert it into the member node's `.answers`.  
 
-```
+```ruby
+require "./question"
 require "./member.rb"
 member = Member.new(RDF::Graph.new)
  => #<Member:0x007f9d2d868630 @graph=#<RDF::Graph:0x3fce96c2375c(default)>, @rdf_subject=#<RDF::Node:0x3fce95ba9a70(_:g70156507847280)>> 
