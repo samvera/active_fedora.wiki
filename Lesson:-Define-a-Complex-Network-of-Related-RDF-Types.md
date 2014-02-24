@@ -96,7 +96,7 @@ class Question
 end
 ```
 
-By passing the `class_name: "Question"` argument into the `answers` predicate mapping , we are saying that calling `.answers` on `Member` nodes should always return `Question` nodes when you use it to query the graph.  It also means that calling `.answers.build` will create a new `Question` node and insert it into the member node's `.answers`.  
+Now that we've created our `Question` class, we can use it.  However, we can't simply pass a string to it as we did above.  We first must build the question node before adding the actual content of the question itself.  Open up a new console session and try this out:
 
 ```ruby
 require "./question"
@@ -132,6 +132,8 @@ _:g70276151434180 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://exam
 _:g70276151434180 <http://purl.org/dc/terms/title> "Why am I doing this?" .
  => nil 
 ```
+
+Note that for every new question that's added to our member, we must call `.build` to create the question node, then set the title of the question node to the actual question.  The `questions` method that `Member` calls is an array of questions, so we can use the standard methods such as `first` and `[1]` to access individual questions and create or update their titles.
 
 Now we need to create the `Answer` RDF Type and make Questions point at it, just like Members point at the `Question` RDF Type
 
