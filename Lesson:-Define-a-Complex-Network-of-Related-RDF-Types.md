@@ -38,8 +38,7 @@ We will use a custom Vocabulary and custom predicate to represent the relationsh
 Create a file called `member.rb` with this content:
 ```ruby
 require "active-fedora"
-require "./vocabularies/questions_vocab"
-require  "./question.rb"
+require  "./questions_vocab.rb"
 class Member
   include ActiveFedora::RdfObject
   rdf_type "http://xmlns.com/foaf/0.1/Person"
@@ -64,9 +63,22 @@ end
 
 This much is repeating things that were covered in previous lessons.
 
-In the console, create a Member object and add a couple questions to it.
+In the console, create a Member object and add a couple questions to it:
 
-The resulting graph contains Questions as Literals.  We want them to be Question nodes that conform to a specific RDF Type that we've defined.  In order to enable that, we need to create the class for that `Question` RDF Type and specify in our `Member` class that its `:questions` predicate should point to `Question` nodes.
+```ruby
+require "./member"
+graph = RDF::Graph.new
+m = Member.new(graph)
+m.questions << "Who am I?"
+=> ["Who am I?"]
+m.questions << "What am I doing here?"
+=> ["What am I doing here?"]
+m.questions
+```
+
+Oh no! ArgumentError!
+
+The resulting graph contains Questions as literals, such as the string "Who am I?".  We want them to be Question nodes that conform to a specific RDF Type that we've defined.  In order to enable that, we need to create the class for that `Question` RDF Type and specify in our `Member` class that its `:questions` predicate should point to `Question` nodes.
 
 ## Step: Define the Question RDF Type and Set up Association from Members to Questions
 
