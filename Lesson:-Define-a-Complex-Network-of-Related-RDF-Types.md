@@ -46,7 +46,7 @@ class Member
     map.nick(in: RDF::FOAF)
     map.givenName(in: RDF::FOAF)
     map.familyName(in: RDF::FOAF)
-    map.questions(in: RDF::FOAF)
+    map.questions(to: "askedQuestion", in: QuestionsVocab, class_name: Question)
   end
 end
 ```
