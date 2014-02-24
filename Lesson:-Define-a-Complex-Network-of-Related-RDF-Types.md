@@ -98,16 +98,7 @@ class Question
 end
 ```
 
-Then update the `Member` class to make its `question` predicate point to `Question` nodes.
-
-in `member.rb`, update the line with `map.questions` to look like this:
-```ruby
-map.questions(to: "askedQuestion", in: QuestionsVocab, class_name: Question)
-```
-
-Note that instead of using the "Question", we're now using our Question class that we created above.
-
-By passing the `class_name: Question` argument into the `answers` predicate mapping, we are saying that calling `.answers` on `Member` nodes should always return `Question` nodes when you use it to query the graph.  It also means that calling `.answers.build` will create a new `Question` node and insert it into the member node's `.answers`.  
+By passing the `class_name: "Question"` argument into the `answers` predicate mapping, we are saying that calling `.answers` on `Member` nodes should always return `Question` nodes when you use it to query the graph.  It also means that calling `.answers.build` will create a new `Question` node and insert it into the member node's `.answers`.  
 
 ```ruby
 require "./question"
@@ -148,9 +139,10 @@ Now we need to create the `Answer` RDF Type and make Questions point at it, just
 
 ## Step: Define the Answer RDF Type
 
+Create a file called `answer.rb` with this content:
 ```ruby
 require "active-fedora"
-require "./vocabularies/questions_vocab"
+require "./questions_vocab"
 class Answer
   include ActiveFedora::RdfObject
   rdf_type QuestionsVocab.Answer
@@ -169,8 +161,10 @@ map.answers(to: "hasAnswer", in: QuestionsVocab, class_name: "Answer")
 Now play around in the console
 
 
-```
-require "./member.rb"
+```ruby
+require "./answer"
+require "./question"
+require "./member"
 member = Member.new(RDF::Graph.new)
 member.questions.build
 member.questions.first.answers.build
