@@ -46,7 +46,7 @@ class Member
     map.nick(in: RDF::FOAF)
     map.givenName(in: RDF::FOAF)
     map.familyName(in: RDF::FOAF)
-    map.questions(to: "askedQuestion", in: QuestionsVocab, class_name: Question)
+    map.questions(to: "askedQuestion", in: QuestionsVocab, class_name: "Question")
   end
 end
 ```
@@ -60,8 +60,6 @@ class QuestionsVocab < RDF::Vocabulary("http://example.com/ontologies/QuestionsA
   property :hasAnswer
 end
 ```
-
-This much is repeating things that were covered in previous lessons.
 
 In the console, create a Member object and add a couple questions to it:
 
@@ -98,7 +96,7 @@ class Question
 end
 ```
 
-By passing the `class_name: "Question"` argument into the `answers` predicate mapping, we are saying that calling `.answers` on `Member` nodes should always return `Question` nodes when you use it to query the graph.  It also means that calling `.answers.build` will create a new `Question` node and insert it into the member node's `.answers`.  
+By passing the `class_name: "Question"` argument into the `answers` predicate mapping , we are saying that calling `.answers` on `Member` nodes should always return `Question` nodes when you use it to query the graph.  It also means that calling `.answers.build` will create a new `Question` node and insert it into the member node's `.answers`.  
 
 ```ruby
 require "./question"
