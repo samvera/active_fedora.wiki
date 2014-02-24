@@ -82,7 +82,7 @@ The resulting graph contains Questions as literals, such as the string "Who am I
 
 ## Step: Define the Question RDF Type and Set up Association from Members to Questions
 
-Define the `Question` class as an RDF Type
+First, define the `Question` class as an RDF Type by creating a file called `question.rb` with this content:
 
 ```ruby
 require "active-fedora"
