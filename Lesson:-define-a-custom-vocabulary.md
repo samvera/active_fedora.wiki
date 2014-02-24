@@ -18,10 +18,12 @@ class ImageVocabulary < RDF::Vocabulary("http://projecthydra.org/images#")
 end
 ```
 
-Now you can see that each of these properties resolves to a URI:
+Restart your console session and you can now you can see that each of these properties resolves to a URI:
 
 ```ruby
-ImageVocabulary.height
+require "./lib/rdf_vocabularies/image"
+=> true
+> ImageVocabulary.height
 => #<RDF::URI:0x3fe828f1dee8 URI:http://projecthydra.org/images#height>
 ```
 
@@ -43,9 +45,11 @@ class DublinCoreAsset
 end
 ```
 
-Then when we instantiate the DublinCoreAsset, we can assign values to the properties:
+Restart the console session and require the new files.  Then when we instantiate the DublinCoreAsset, we can assign values to the properties:
 
 ```ruby
+require "./lib/rdf_vocabularies/image"
+require "./lib/rdf_types/dublin_core_asset"
 graph = RDF::Graph.new
 => #<RDF::Graph:0x3fe8298e01c4(default)>
 subject = RDF::URI('http://example.com/1234')
