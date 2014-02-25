@@ -14,4 +14,4 @@ There's a great Railscast on nested forms called [
 Watch that.  You can do the same things with RDF nodes. 
 
 # Next Step
-Return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
+Go on to [[Lesson: write your rdf into fedora datastreams]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
