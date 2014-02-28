@@ -109,7 +109,7 @@ Get the pid of your new object:
 
 <pre>
 newthing.pid
-=> "__DO_NOT_USE__"
+=> nil
 </pre>
 
 This indicates the object is not yet saved in fedora, and thus hasn't been assigned a pid.  Let's save it:
