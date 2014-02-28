@@ -45,12 +45,6 @@ h2. Open up the (Rails) Console (or, use irb)
 <pre>
 script/console
 </pre>
-  
-<pre>
-$LOAD_PATH << './spec'
-require "active-fedora"
-require "samples/samples" # these are the sample models and datastreams that come with ActiveFedora
-</pre>
 
 h2. Initialize ActiveFedora
 
