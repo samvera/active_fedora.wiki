@@ -1,8 +1,6 @@
-The concepts covered in this tutorial can be applied in any application with the active-fedora gem installed. (Don't forget to "require 'active-fedora'").
-
 h2. Dependencies
 
-You will need Ruby 1.9.3+ to go through this tutorial.  If you don't have Ruby 1.9.3 installed, "RVM":https://rvm.io/ is the best way to install it.
+You will need Ruby 1.9.3+ to go through this tutorial (ruby 2.1.0 is preferred).  If you don't have Ruby 1.9.3 installed, "RVM":https://rvm.io/ is an easy way to install it.
 
 h2. Get a Copy of the Code
 
@@ -46,9 +44,10 @@ h2. Open up the (Rails) Console (or, use irb)
 script/console
 </pre>
   
-<pre>require "rubygems"
+<pre>
+$LOAD_PATH << './spec'
 require "active-fedora"
-require "spec/samples/samples" # these are the sample models and datastreams that come with ActiveFedora
+require "samples/samples" # these are the sample models and datastreams that come with ActiveFedora
 </pre>
 
 h2. Initialize ActiveFedora
