@@ -219,19 +219,17 @@ h2. Fedora DATASTREAMS & METADATA in ActiveFedora
 
 **Note**: This is based on an older ActiveFedora::Datastream API.  Please update it if you know how to replicate this behavior with the new API, otherwise skip this section.
 
-h3. Blobs (a.k.a. File Datastreams, a.k.a Managed Content Datastreams)
+h3. File Datastreams
 
 Here we create a simple Datastream (using the default Datastream model). 
 
 <pre>
 file = File.new('spec/fixtures/minivan.jpg')
 => #<File:spec/fixtures/minivan.jpg>
-file_ds = ActiveFedora::Datastream.new(:dsID => "minivan", :dsLabel => 'hello', :controlGroup => 'M', :blob => file)
+file_ds = ActiveFedora::Datastream.new(newthing.inner_object, 'minivan', dsLabel: 'hello', controlGroup: 'M', content: file)
 => ...
-newthing.add_datastream(file_ds)
-=> "minivan"
-newthing.save
-=> true
+file_ds.save
+=> #<ActiveFedora::Datastream @pid="changeme:12420" @dsid="minivan" @controlGroup="M" changed="false" @mimeType="image/jpeg" >
 </pre>
 
 Now use your browser to find the file datastreams in Fedora ...
@@ -242,6 +240,7 @@ h3. On auto-generating datastream ids
 If you don't specify a dsid, ActiveFedora will generate one for you.  In the example below, "DS1" is the dsID assigned to the new datastream
 
 <pre>
+### THIS IS BROKEN SKIP IT###
 file_ds2 = ActiveFedora::Datastream.new(:dsLabel => 'Minivan Plays', :altIDs => 'default', :controlGroup => 'M', :blob => file)
 newthing.add_datastream(file_ds2)
 => "DS1"
