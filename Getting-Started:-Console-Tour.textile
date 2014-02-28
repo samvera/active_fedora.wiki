@@ -31,12 +31,14 @@ h3. Get a copy of hydra-jetty and start it (easiest)
 "hydra-jetty":http://github.com/projecthydra/hydra-jetty is a copy of a Jetty server with Fedora and Solr installed and ready to use with ActiveFedora.  Grab a copy and start it up.
 
 <pre>
-git clone git://github.com/projecthydra/hydra-jetty.git
-cd hydra-jetty
-java -jar -XX:MaxPermSize=128m -Xmx256m start.jar
+rake jetty:unzip
+rake jetty:start
 </pre>
 
-This will start Jetty and spit a bunch of info out onto the console.  Leave that terminal window open and open a new one to play around with ActiveFedora. Note the <code>-XX:MaxPermSize=128m -Xmx256m</code> options are to prevent running out of memory.
+This will start Jetty and spit a bunch of info out onto the console.  It may take up to a minute to start.  You'll know it's started if you see a line like this:
+<pre>
+jetty started at PID 9988
+</pre>
 
 h2. Open up the (Rails) Console (or, use irb)
 
@@ -175,8 +177,10 @@ newobj.add_relationship(:has_derivation, newthing)
 newobj.relationships
 => #<RDF::Graph:0x83a53088(<>)> 
 
-newobj.relationships.statements.map(&:inspect)
-=> ["#<RDF::Statement:0x8371a3e4(<info:fedora/changeme:30> <info:fedora/fedora-system:def/relations-external#hasDerivation> <info:fedora/changeme:30> .)>"]
+puts newobj.relationships.dump(:ntriples)
+<info:fedora/changeme:31> <info:fedora/fedora-system:def/model#hasModel> <info:fedora/afmodel:ActiveFedora_Base> .
+<info:fedora/changeme:31> <info:fedora/fedora-system:def/relations-external#hasDerivation> <info:fedora/changeme:30> .
+=> nil
 
 newobj.relationships(:has_derivation)
  => ["info:fedora/changeme:30"] 
