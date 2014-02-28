@@ -167,15 +167,11 @@ URLs should be adjusted for your server configuration, the fedora instance, and 
 Now let's see if the "newthing" object has an "inspiration" relationship with our "newobj"
 
 <pre>
->> newthing.inspirations.to_a
-=> [#<SpecialThing:2210314500 @pid="changeme:164" >]
-
->> newthing.inspirations.each {|pt| puts pt.pid }
-changeme:164
-=> [#<SpecialThing:2210314500 @pid="changeme:164" >]
+>> newthing.inspirations(true) # the true parameter forces a reload
+=> [#<SpecialThing pid: "changeme:164", derivation_id: "changeme:30">]
 
 >> newthing.inspiration_ids
-=> ["changeme:833"]
+=> ["changeme:164"]
 </pre>
 
 Note that you didn't have to save the "newthing" object in order for this relationship to show up in Solr because it is an inbound relationship. 
