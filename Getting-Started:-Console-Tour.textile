@@ -208,8 +208,7 @@ h3. On auto-generating datastream ids
 If you don't specify a dsid, ActiveFedora will generate one for you.  In the example below, "DS1" is the dsID assigned to the new datastream
 
 <pre>
-### THIS IS BROKEN SKIP IT###
-file_ds2 = ActiveFedora::Datastream.new(:dsLabel => 'Minivan Plays', :altIDs => 'default', :controlGroup => 'M', :blob => file)
+file_ds2 = ActiveFedora::Datastream.new(newthing.inner_object, nil, dsLabel: 'Minivan Plays', altIDs: 'default', controlGroup: 'M', content: file)
 newthing.add_datastream(file_ds2)
 => "DS1"
 newthing.datastreams.keys
@@ -221,7 +220,7 @@ newthing.datastreams_in_memory["DS1"] == file_ds2
 You can choose a different prefix for the dsid by passing a :prefix value to add_datastream (be careful to ensure that the resulting dsid is a valid XMLString, or fedora will reject it!)
 
 <pre>
-file_ds3 = ActiveFedora::Datastream.new(:dsLabel => 'Minivan Plays', :altIDs => 'default', :controlGroup => 'M', :blob => file)
+file_ds3 = ActiveFedora::Datastream.new(newthing.inner_object, nil, dsLabel: 'Minivan Plays', altIDs: 'default', controlGroup: 'M', content: file)
 newthing.add_datastream(file_ds3, :prefix=>"Foo")
 => "Foo1"
 newthing.datastreams.keys
