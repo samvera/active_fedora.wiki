@@ -63,32 +63,7 @@ If you are running a rails app, ActiveFedora.init will automatically look for co
 
 Also, within a rails app, you should create a file in config/initializers (ie. fedora_config.rb) that calls ActiveFedora.init
 
-h2. Load a Fixture Object To Play With
-
-The ActiveFedora code includes sample Fedora objects (as foxml files) that you can load into a Fedora repository and play around with.  Here we will load the one called hydrangea_fixture_mods_article1.foxml.xml:
-
-<pre>
-ActiveFedora::FixtureLoader.new(File.join(File.dirname(__FILE__),"spec","fixtures")).import_and_index('hydrangea:fixture_mods_article1')
-</pre>
-
-If you get an error that starts with the lines below, this means that you already have a copy of that object in fedora.
-
-<pre>
-  Fedora::ServerError: Failed with 500 Error from Fedora: javax.ws.rs.WebApplicationException: org.fcrepo.server.errors.ObjectExistsException: The PID 'hydrangea:fixture_mods_article1' already exists in the registry; the object can't be re-created.
-</pre>
-
 The easiest way to delete an object from Fedora is to use the following line.  Note that this will raise an error if the object didn't exist in the first place.
-
-<pre>
-  ActiveFedora::Base.find("hydrangea:fixture_mods_article1").delete
-</pre>
-
-
-To see a more complete implementation of importing and deleting Fedora objects, see the code in this gem's fedora rake tasks "https://github.com/projecthydra/active_fedora/blob/master/lib/tasks/active_fedora.rake":https://github.com/projecthydra/active_fedora/blob/master/lib/tasks/active_fedora.rake
-
-
-*When you're done playing around with importing and deleting, make sure that you leave a copy of hydrangea:fixture_mods_article1 in fedora so we can play with it.*
-
 
 h2. Define a Model for Your (Active)Fedora Objects
 
@@ -117,6 +92,12 @@ newthing.pid
 
 When the object is saved a pid is assigned by Fedora's getNextPid method.  
 
+Now delete the object:
+<pre>
+  ActiveFedora::Base.find("changeme:30").delete
+</pre>
+
+
 h2. Fedora RELATIONSHIPS in ActiveFedora
 
 ActiveFedora provides convenience methods for creating and editing Fedora RELS-EXT relationships.  It also auto-generates methods for searching these relationships with Solr. (see https://github.com/projecthydra/solrizer and https://github.com/projecthydra/solrizer-fedora)
@@ -124,17 +105,13 @@ ActiveFedora provides convenience methods for creating and editing Fedora RELS-E
 Use the relationships method to list the object's relationships:
 
 <pre>
+newthing = SpecialThing.create
 newthing.relationships
 => #<RDF::Graph:0x83a53088(<>)> 
 
-newthing.relationships.statements.map(&:inspect)
-=> ["#<RDF::Statement:0x8371a858(<info:fedora/changeme:30> <info:fedora/fedora-system:def/model#hasModel> <info:fedora/hydra-cModel:DisplaySet> .)>",
-    "#<RDF::Statement:0x8371a6f0(<info:fedora/changeme:30> <info:fedora/fedora-system:def/model#hasModel> <info:fedora/hydra-cModel:CommonMetadata> .)>",
-    "#<RDF::Statement:0x8371a3e4(<info:fedora/changeme:30> <info:fedora/fedora-system:def/relations-external#isMemberOf> <info:fedora/changeme:parentSet> .)>"]
-
-newthing.relationships(:is_member_of)
- => ["info:fedora/changeme:parentSet"] 
-</pre>
+puts newthing.relationships.dump(:ntriples)
+<info:fedora/changeme:14> <info:fedora/fedora-system:def/model#hasModel> <info:fedora/afmodel:SpecialThing> .
+=> nil
 
 The SpecialThing class definition contains these lines:
 
