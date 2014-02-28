@@ -91,8 +91,7 @@ newthing.pid
 When the object is saved a pid is assigned by Fedora's getNextPid method.  
 
 Now delete the object:
-<pre>
-  ActiveFedora::Base.find("changeme:30").delete
+<pre>ActiveFedora::Base.find("changeme:30").delete
 </pre>
 
 
@@ -110,8 +109,9 @@ newthing.relationships
 puts newthing.relationships.dump(:ntriples)
 <info:fedora/changeme:14> <info:fedora/fedora-system:def/model#hasModel> <info:fedora/afmodel:SpecialThing> .
 => nil
+</pre>
 
-The SpecialThing class definition contains these lines:
+The "SpecialThing class definition":https://github.com/projecthydra/active_fedora/blob/master/spec/samples/special_thing.rb contains these lines:
 
 <pre>
   #
