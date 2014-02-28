@@ -40,8 +40,7 @@ This will start Jetty and spit a bunch of info out onto the console.  It may tak
 jetty started at PID 9988
 </pre>
 
-h2. Open up the (Rails) Console (or, use irb)
-
+h2. Open up the console
 <pre>
 script/console
 </pre>
@@ -56,7 +55,7 @@ If you want to use a different yml file, put your info (pointing ActiveFedora to
 
 <pre>ActiveFedora.init(:fedora_config_path => "path/to/fedora.yml")</pre>
 
-*You must call this first* for it to work.  Once you've already initialized ActiveFedora (explicitly or not), further calls to <code>ActiveFedora.init</code> will have no effect.  Using ActiveFedora without calling <code>init</code> will still cause initialization to happen behind the scenes.
+If you want to customize the config path, *you must call this method first* or you will end up with the default configuration.  Once you've already initialized ActiveFedora (explicitly or not), further calls to <code>ActiveFedora.init</code> will have no effect.  Using ActiveFedora without calling <code>init</code> will still cause initialization to happen behind the scenes.
 
 h4. ActiveFedora within Rails
 
