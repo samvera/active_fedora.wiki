@@ -120,10 +120,10 @@ The "SpecialThing class definition":https://github.com/projecthydra/active_fedor
   
   # This is an example of how you can add a custom relationship to a model
   # This will allow you to call .derivation on instances of the model to get the _outbound_ "hasDerivation" relationship in the RELS-EXT datastream
-  belongs_to :derivation, :property=>:has_derivation
+  belongs_to :derivation, property: :has_derivation, class_name: "SpecialThing"
 
   # This will allow you to call .inspirations on instances of the model to get a list of all of the objects that assert "hasDerivation" relationships pointing at this object
-  has_many :inspirations, :property=>:has_derivation
+  has_many :inspirations, property: :has_derivation, class_name: "SpecialThing"
 </pre>
 
 ActiveFedora creates methods for the SpecialThing object based on has_many/belongs_to lines.  So we can call the "inspirations" method that is automatically created by ActiveFedora:
@@ -138,7 +138,7 @@ This method is actually making a search request to Solr -- it is looking in Solr
 Now we'll create another Fedora object (using the default ActiveFedora object model) and we'll use ActiveFedora's add_relationship method to relate our new object to the SpecialThing object.  We'll also save our new object in our Fedora repository.
 
 <pre>
-newobj = ActiveFedora::Base.create
+newobj = SpecialThing.create
 newobj.add_relationship(:has_derivation, newthing)
 => true
 
@@ -146,7 +146,7 @@ newobj.relationships
 => #<RDF::Graph:0x83a53088(<>)> 
 
 puts newobj.relationships.dump(:ntriples)
-<info:fedora/changeme:31> <info:fedora/fedora-system:def/model#hasModel> <info:fedora/afmodel:ActiveFedora_Base> .
+<info:fedora/changeme:31> <info:fedora/fedora-system:def/model#hasModel> <info:fedora/afmodel:SpecialThing> .
 <info:fedora/changeme:31> <info:fedora/fedora-system:def/relations-external#hasDerivation> <info:fedora/changeme:30> .
 => nil
 
@@ -168,11 +168,11 @@ Now let's see if the "newthing" object has an "inspiration" relationship with ou
 
 <pre>
 >> newthing.inspirations.to_a
-=> [#<ActiveFedora::Base:2210314500 @pid="changeme:164" >]
+=> [#<SpecialThing:2210314500 @pid="changeme:164" >]
 
 >> newthing.inspirations.each {|pt| puts pt.pid }
 changeme:164
-=> [#<ActiveFedora::Base:2210314500 @pid="changeme:164" >]
+=> [#<SpecialThing:2210314500 @pid="changeme:164" >]
 
 >> newthing.inspiration_ids
 => ["changeme:833"]
@@ -184,8 +184,6 @@ Only the ActiveFedora object making the assertion needs to be saved in order for
 
 
 h2. Fedora DATASTREAMS & METADATA in ActiveFedora
-
-**Note**: This is based on an older ActiveFedora::Datastream API.  Please update it if you know how to replicate this behavior with the new API, otherwise skip this section.
 
 h3. File Datastreams
 
