@@ -35,14 +35,12 @@ rake jetty:unzip
 rake jetty:start
 </pre>
 
-This will start Jetty and spit a bunch of info out onto the console.  It may take up to a minute to start.  You'll know it's started if you see a line like this:
-<pre>
-jetty started at PID 9988
+The first line will download a copy of hydra-jetty for you. This may take several minutes. The second line will start Jetty and spit a bunch of info out onto the console.  It may take up to a minute to start.  You'll know it's started if you see a line like this:
+<pre>jetty started at PID 9988
 </pre>
 
 h2. Open up the console
-<pre>
-script/console
+<pre>script/console
 </pre>
 
 h2. Initialize ActiveFedora
