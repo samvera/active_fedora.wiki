@@ -1,6 +1,6 @@
 h2. Dependencies
 
-You will need Ruby 1.9.3+ to go through this tutorial (ruby 2.1.0 is preferred).  If you don't have Ruby 1.9.3 installed, "RVM":https://rvm.io/ is an easy way to install it.
+You will need Ruby 1.9.3+ to go through this tutorial (ruby 2.1.0 is preferred).  If you don't have Ruby installed, "RVM":https://rvm.io/ is an easy way to install it.
 
 h2. Get a Copy of the Code
 
