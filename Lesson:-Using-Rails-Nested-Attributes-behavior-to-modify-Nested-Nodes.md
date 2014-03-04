@@ -102,8 +102,6 @@ puts member.graph.dump(:ntriples)
 
 In the previous step, the value of `questions_attributes` was a Hash and `answers_attributes` was an Array.  This highlights the fact that you can either pass attributes to a _single_ associated node by using a single Hash in one of your `_attributes` keys, or you can pass attributes to _multiple_ associated nodes by using an Array of Hashes in one of the `_attributes` keys.
 
-## Build sub-nodes from Strings uing `.attributes=`
-
 In the console
 ```
 require "./member.rb"
@@ -117,17 +115,11 @@ _:g70249388263360 <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> "What's my 
  => nil 
 ```
 
-Notice that it built a Question node for you and added the text we provided into that node. It uses the rdf:value predicate to put your string into the graph.  In the next step, we will look at how to customize where the value is written.  For now, we're just looking at the fact that the nested attributes behavior knows to build nodes for you when you give it a String value.
+Notice that it built a Question node for you and added the text we provided into that node. It uses the rdf:value predicate to put your string into the graph.  In the next step, we will look at how to customize where the value is written.  
 
 Below are some other examples of how you can use this feature to add nodes to the graph.
 
-You can call the polymorphic _attributes methods
-
-```ruby
-member.question_attributes = "What is a polymorphic method?"
-```
-
-... or you can use Hashes of values ...
+... you can use Hashes of values ...
 
 
 ```ruby
