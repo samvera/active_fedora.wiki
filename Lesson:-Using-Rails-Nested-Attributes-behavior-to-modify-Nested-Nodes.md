@@ -133,7 +133,7 @@ member.question_attributes = "What is a polymorphic method?"
 ```ruby
 params = {
   member: {
-  nick: "thenick"
+  nick: "thenick",
   question_attributes: "What's my question?"
   }
 }
