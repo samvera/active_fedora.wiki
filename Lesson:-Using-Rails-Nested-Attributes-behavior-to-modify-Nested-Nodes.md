@@ -84,14 +84,14 @@ params = {
     nick: "thenick",
     givenName: "Julius",
     familyName: "Caesar",
-    questions_attributes: {
+    questions_attributes: [{
       title: "Where are we?",
       description: "I have no idea how we got here.",
       answers_attributes: [
         {description: "Don't sweat it. I don't know either."},
         {description: "The answer is 42."}
       ]
-    }
+    }]
   }
 }
 member.attributes = params[:member]
@@ -108,7 +108,7 @@ In the console
 ```
 require "./member.rb"
 member = Member.new(RDF::Graph.new)
-member.attributes = {questions_attributes:"What's my question?"}
+member.attributes = {questions_attributes: [{title: "What's my question?"}]}
 puts member.graph.dump(:ntriples)
 _:g70249387018280 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
 _:g70249387018280 <http://example.com/ontologies/QuestionsAndAnswers/0.1/askedQuestion> _:g70249388263360 .
@@ -132,9 +132,10 @@ member.question_attributes = "What is a polymorphic method?"
 
 ```ruby
 params = {
-  member: 
+  member: {
   nick: "thenick"
   question_attributes: "What's my question?"
+  }
 }
 member.attributes = params[:member]
 ```
@@ -142,12 +143,13 @@ member.attributes = params[:member]
 You can also mix & match.  
 ```ruby
 params = {
-  member: 
+  member: {
   nick: "thenick",
   question_attributes: {
     title: "What's my question?",
     answer_attributes: "It doesn't matter."
   }
+ }
 }
 member.attributes = params[:member]
 ```
@@ -168,7 +170,7 @@ Now create a Question on the console using the nested attributes behavior.
 ```
 require "./member.rb"
 member = Member.new(RDF::Graph.new)
-member.attributes = {questions_attributes:"What's my question?"}
+member.attributes = {questions_attributes: [{title: "What's my question?"}]}
 member.questions.first.title
 # => ["What's my question?"]
 puts member.graph.dump(:ntriples)
