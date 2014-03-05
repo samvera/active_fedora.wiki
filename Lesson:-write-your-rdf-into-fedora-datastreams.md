@@ -24,6 +24,8 @@ That's all there is to it.  The `has_metadata` asserts that we have a datastream
 Here's how we can interact with our new object:
 
 ```ruby
+require "./dublin_core_datastream.rb"
+require "./myobj.rb"
 m = MyObj.new
 => #<MyObj pid: nil, title: nil, created: nil>
 m.title = "One Hundred Years of Solitude"
