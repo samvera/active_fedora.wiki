@@ -11,7 +11,7 @@ To run tests, spin down all other jetty instances (or anything on port 8983), th
 1. Pull that code into your locally cloned repo (and run the usual steps after the pull, e.g., source .rvmrc, bundle install, etc.)
 1. Run specs (assuming they pass, continue), or verify specs are passing on the [CI server](http://ci.projectblacklight.org/jenkins/job/active_fedora/).
 1. Bump version number in [lib/active_fedora/version.rb](https://github.com/projecthydra/active_fedora/blob/master/lib/active_fedora/version.rb)
-1. Modify [release notes](https://github.com/projecthydra/active_fedora/blob/master/History.txt) to include changes in the version (which can usually be culled from commit messages)
+1. Modify [release notes](https://github.com/projecthydra/active_fedora/releases) to include changes in the version (which can usually be culled from commit messages)
 1. Commit and push your local changes (just textual, so another round of spec-checking should not be necessary)
 1. Build the gem: `rake build`
 1. Push the gem to rubygems.org, tag the release, push the finished tagged release to master: `rake release`
