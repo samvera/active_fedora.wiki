@@ -4,3 +4,4 @@
 1. Can we just make RDF::Repository adapter for LDP?
 1. Should we continue to develop Fedora lens?
 1. Active-fedora branch: https://github.com/projecthydra/active_fedora/tree/fedora-4
+  1. Needs rebase
