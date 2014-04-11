@@ -18,7 +18,11 @@ _Please update this wiki to reflect any other versions that have been tested._
 * Use your Ruby Classes to Parse and edit existing RDF documents
 * Put your RDF into Fedora Datastreams and Retrieve it from Fedora Datastreams
 
-## Lessons
+## Lessons (ActiveFedora 7)
+1. [[Install ActiveFedora]]
+1. [[Lesson: Use RDF to represent flat metadata like Dublin Core (AF7)]]
+
+## Lessons (ActiveFedora 6)
 
 1. [[Install ActiveFedora]]
 1. [[Lesson: Use RDF to represent flat metadata like Dublin Core]]
