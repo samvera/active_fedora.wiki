@@ -120,14 +120,14 @@ asset.relation.first == asset2
 # => true
 ```
 
-## Step: Assert the RDF type in your resources
+## Step: Configure RDF type and base URI in your resources
 
-Often, you will want to add an RDF type assertion into your resource.  To do this, simply call `rdf_type` within your Class definition and pass in the URI you want to assert into.  For example, if you want your DublinCoreAssets to assert that they are objects of type 'http://www.mydomain.mn/metadata/ontologies/foo#SpecialAsset', you would update your class definition like this:
+Classes of resources often share common features like a URI prefix or an RDF type assertion. For example, you might want your DublinCoreAssets to share the base URI ``info:fedora/`` and to assert that they are objects of type 'http://www.mydomain.mn/metadata/ontologies/foo#SpecialAsset'.  For convenience, it is possible to set these on the class level with the ``configure`` method:
 
 ```
 require "active-fedora"
 class DublinCoreAsset < ActiveFedora::Rdf::Resource
-  configure type: RDF::URI('http://www.mydomain.mn/metadata/ontologies/foo#SpecialAsset')
+  configure type: RDF::URI('http://www.mydomain.mn/metadata/ontologies/foo#SpecialAsset'), base_uri: 'info:fedora'
   property :title, predicate: RDF::DC.title
   property :creator, predicate: RDF::DC.creator
   property :contributor, predicate: RDF::DC.contributor
@@ -141,14 +141,56 @@ Now restart the console and create an asset
 
 ```
 require "./lib/rdf_types/dublin_core_asset"
-asset = DublinCoreAsset.new
+asset = DublinCoreAsset.new('1')
 # => #<DublinCoreAsset:0x007faa3ba06580(default)>> 
 asset.dump :ntriples
-# => "_:g70184560811460 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.mydomain.mn/metadata/ontologies/foo#SpecialAsset> .\n"
+# => "<info:fedora/1> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.mydomain.mn/metadata/ontologies/foo#SpecialAsset> .\n"
 ```
 
 As you can see, even before we add any assertions our node has an rdf:type assertion pointing to the URI we specified.
 
+## Step: Use an RDF Datastream and create a Fedora asset
+Resources can be associated with a Fedora object through an RDFDatastream. Create a new datastream in ``app/models/datastreams``:
+
+```
+mkdir -p app/models/datastreams
+```
+
+```ruby
+require 'active-fedora'
+class DublinCoreDatastream < ActiveFedora::RDFDatastream
+  property :title, predicate: RDF::DC.title
+  property :creator, predicate: RDF::DC.creator
+  property :contributor, predicate: RDF::DC.contributor
+  property :date, predicate: RDF::DC.date
+  property :subject, predicate: RDF::DC.subject
+  property :relation, predicate: RDF::DC.relation
+end
+```
+
+Restart the console, require your class, and create a datastream:
+
+```ruby
+require "./app/models/datastreams/dublin_core_datastream"
+# => true 
+ds = DublinCoreDatastream.new
+# => #<DublinCoreDatastream @pid="" @dsid="" @controlGroup="M" changed="false" @mimeType="" >
+```
+
+RDFDatastreams have an underlying Resource of a special class ``ActiveFedora::Rdf::ObjectResource`` which saves its contents to the datastream.
+
+```ruby
+ds.resource
+# => #<ActiveFedora::Rdf::ObjectResource:0x3fc9ca1dbb58(default)>
+ds.title = "Comet in Moominland"
+# => "Comet in Moominland"
+ds.title
+# => ["Comet in Moominland"]
+ds.resource.title
+# => ["Comet in Moominland"]
+```
+
+**TODO: Add asset stuff here**
 
 # Next Step
 **NOTE: These links are probably broken.**
