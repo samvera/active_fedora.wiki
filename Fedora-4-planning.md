@@ -5,3 +5,5 @@
 1. Active-fedora branch: https://github.com/projecthydra/active_fedora/tree/fedora-4
   1. Needs rebase :check:
   1. Update CI task to use the FCR4A4 branch of jettywrapper
+1. Remove Auditable?
+1. HasModel okay to just be AF model?
