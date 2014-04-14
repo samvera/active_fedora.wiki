@@ -11,3 +11,4 @@
 -- https://github.com/barmintor/ansr
 -- https://github.com/barmintor/active_fedora_finders
 1. Should we wrap a lower level document, or inherit from it?
+1. [Linked Data Platform API Compliance](https://www.pivotaltracker.com/epic/show/1161678)
