@@ -8,3 +8,4 @@
 1. Remove Auditable?
 1. HasModel okay to just be AF model?
 1. How do we handle `load_instance_from_solr`?
+1. Should we wrap a lower level document, or inherit from it?
