@@ -7,3 +7,4 @@
   1. Update CI task to use the FCR4A4 branch of jettywrapper
 1. Remove Auditable?
 1. HasModel okay to just be AF model?
+1. How do we handle `load_instance_from_solr`?
