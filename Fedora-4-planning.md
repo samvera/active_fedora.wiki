@@ -8,6 +8,6 @@
 1. Remove Auditable?
 1. HasModel okay to just be AF model?
 1. How do we handle `load_instance_from_solr`?
-- https://github.com/barmintor/ansr
-- https://github.com/barmintor/active_fedora_finders
+-- https://github.com/barmintor/ansr
+-- https://github.com/barmintor/active_fedora_finders
 1. Should we wrap a lower level document, or inherit from it?
