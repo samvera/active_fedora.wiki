@@ -124,8 +124,9 @@ asset.relation.first == asset2
 
 Classes of resources often share common features like a URI prefix or an RDF type assertion. For example, you might want your DublinCoreAssets to share the base URI ``info:fedora/`` and to assert that they are objects of type 'http://www.mydomain.mn/metadata/ontologies/foo#SpecialAsset'.  For convenience, it is possible to set these on the class level with the ``configure`` method:
 
-```
+```ruby
 require "active-fedora"
+
 class DublinCoreAsset < ActiveFedora::Rdf::Resource
   configure type: RDF::URI('http://www.mydomain.mn/metadata/ontologies/foo#SpecialAsset'), base_uri: 'info:fedora'
   property :title, predicate: RDF::DC.title
