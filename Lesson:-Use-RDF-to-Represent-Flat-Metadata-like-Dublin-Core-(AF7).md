@@ -23,7 +23,7 @@ mkdir lib/rdf_types
 Then create a file called `lib/rdf_types/dublin_core_asset.rb` and put the following code into it
 
 ```ruby
-class DublinCoreAsset < ActiveFedora::RdfResource 
+class DublinCoreAsset < ActiveFedora::Rdf::Resource 
   property :title, predicate: RDF::DC.title
   property :creator, predicate: RDF::DC.creator
   property :contributor, predicate: RDF::DC.contributor
