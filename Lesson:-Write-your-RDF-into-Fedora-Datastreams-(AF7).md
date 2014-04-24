@@ -1,6 +1,6 @@
 # Jim Coble is editing this
 
-Once you've defined your RDF terminology, converting it into a Fedora datastream is rather straightforward.  Simply create a datastream that extends either from `ActiveFedora::NtriplesRDFDatastream` or `ActiveFedora:: RdfxmlRDFDatastream` depending on your preference for serialization format.  Then copy your `map_predicates` block into the body of the class.  There's no need to say `include ActiveFedora::RdfObject`, that's all taken care of by the superclass.  
+Once you've defined your RDF terminology, converting it into a Fedora datastream is rather straightforward.  Simply create a datastream that extends either from `ActiveFedora::NtriplesRDFDatastream` or `ActiveFedora:: RdfxmlRDFDatastream` depending on your preference for serialization format.  Then copy your `properties` statements into the body of the class.  There's no need to say `include ActiveFedora::RdfObject`, that's all taken care of by the superclass.  
 
 ```ruby 
 class DublinCoreDatastream < ActiveFedora::NtriplesRDFDatastream
