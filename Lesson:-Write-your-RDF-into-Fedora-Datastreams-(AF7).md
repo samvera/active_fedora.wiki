@@ -42,4 +42,4 @@ m.title
 
 
 # Next Step
-Go on to [[Lesson: Control Indexing of your RDF metadata]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
+Go on to [[Lesson: Control Indexing of your RDF metadata (AF7)]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
