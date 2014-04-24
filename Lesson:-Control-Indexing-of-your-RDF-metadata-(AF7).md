@@ -10,6 +10,7 @@ class DublinCoreDatastream < ActiveFedora::NtriplesRDFDatastream
 end
 class MyObj < ActiveFedora::Base
   has_metadata 'descMetadata', type: DublinCoreDatastream
+  has_attributes :title, :created, datastream: 'descMetadata', multiple: false
 end
 
 m = MyObj.new(title: 'One Hundred Years of Solitude', created: '1967')
