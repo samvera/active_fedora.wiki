@@ -1,4 +1,7 @@
 # Explanation
+
+This is text copied from version 6.  Needs to be updated for AF7.
+
 This lesson will show ways to work with complex networks of related RDF Types.  You may need these features in order to work with RDF content like MADS metadata, which specifies deep trees of linked data structures, or you may need it to work with your own custom networks of linked content.  
 
 These features are designed to follow the pattern established by the _nested attributes_ behaviors in Rails (aka. ActiveRecord) In order to align with existing tutorials and documentation on the Rails nested attributes behaviors, we will create RDF Types representing `Member`, `Question`, and `Answer` nodes.  
