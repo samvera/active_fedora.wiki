@@ -23,18 +23,15 @@ As you can see the default behavior is an empty hash. Nothing will be indexed in
 
 ```ruby
 class DublinCoreDatastream < ActiveFedora::NtriplesRDFDatastream
-  map_predicates do |map|
-    map.title(in: RDF::DC) do |index|
-      index.as :sortable, :searchable
-    end
-    map.created(in: RDF::DC) do |index|
-      index.as :stored_searchable
-    end
-    #...
-  end
+  property :title, predicate: RDF::DC.title do |index|
+    index.as :sortable, searchable
+  property :created, predicate: RDF::DC.created do |index|
+    index.as :stored_searchable
+  #...
 end
 class MyObj < ActiveFedora::Base
   has_metadata 'descMetadata', type: DublinCoreDatastream
+  has_attributes :title, :created, datastream: 'descMetadata', multiple: false
 end
 
 m = MyObj.new(title: 'One Hundred Years of Solitude', created: '1967')
