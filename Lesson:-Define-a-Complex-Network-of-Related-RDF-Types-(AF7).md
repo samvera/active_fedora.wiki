@@ -105,10 +105,21 @@ member.familyName = "Caesar"
  => "Caesar" 
 member.questions 
  => []
+
+===OLD===
 member.questions.build
  => #<Question:0x007fd4e2080fc0 @graph=#<RDF::Graph:0x3fea7159cfcc(default)>, @rdf_subject=#<RDF::Node:0x3fea710413ac(_:g70276150989740)>> 
 member.questions.first.title = "What's the difference between rdf:value and rdf:property?"
+ => "What's the difference between rdf:value and rdf:property?"
+===OLD===
+
+first_question = Question.new
+ => #<Question:0x160f9a4(default)> 
+first_question.title = "What's the difference between rdf:value and rdf:property?"
  => "What's the difference between rdf:value and rdf:property?" 
+
+
+
 member.questions.build
  => #<Question:0x007fd4e215af18 @graph=#<RDF::Graph:0x3fea7159cfcc(default)>, @rdf_subject=#<RDF::Node:0x3fea710adbc4(_:g70276151434180)>> 
 member.questions[1].title = "Why am I doing this?"
