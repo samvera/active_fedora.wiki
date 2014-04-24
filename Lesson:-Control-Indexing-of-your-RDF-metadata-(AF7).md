@@ -1,5 +1,3 @@
-# Jim Coble is editing this
-
 Every ActiveFedora datastream can make a representation of itself to store in solr by using the built-in method `to_solr`. This method requires that the datastream is associated with a model, so that the RDF can be written with the pid as the subject of its assertions.  Let's take a look at what the default `to_solr` method gives us:
 
 ```ruby
