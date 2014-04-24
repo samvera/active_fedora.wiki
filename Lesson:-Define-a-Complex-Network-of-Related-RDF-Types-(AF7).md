@@ -1,8 +1,6 @@
 #Steven Anderson updating.
 # Explanation
 
-This is text copied from version 6.  Needs to be updated for AF7.
-
 This lesson will show ways to work with complex networks of related RDF Types.  You may need these features in order to work with RDF content like MADS metadata, which specifies deep trees of linked data structures, or you may need it to work with your own custom networks of linked content.  
 
 These features are designed to follow the pattern established by the _nested attributes_ behaviors in Rails (aka. ActiveRecord) In order to align with existing tutorials and documentation on the Rails nested attributes behaviors, we will create RDF Types representing `Member`, `Question`, and `Answer` nodes.  
@@ -44,17 +42,17 @@ Create a file called `member.rb` with this content:
 require "active-fedora"
 require  "./questions_vocab.rb"
 class Member < ActiveFedora::Rdf::Resource
-  configure type: RDF::FOAF.Person
-  property :nick, predicate: RDF::FOAF.nick
-  property :givenName, predicate: RDF::FOAF.givenName
-  property :familyName, predicate: RDF::FOAF.familyName
-  property :questions, predicate: QuestionsVocab.askedQuestion, class_name: QuestionsVocab.Question
+  configure :type => RDF::FOAF.Person
+  property :nick, :predicate => RDF::FOAF[:nick]
+  property :givenName, :predicate => RDF::FOAF[:givenName]
+  property :familyName, :predicate => RDF::FOAF[:familyName]
+  property :questions, :predicate => QuestionsVocab.askedQuestion, :class_name => QuestionsVocab.Question
 end
 ```
 
 Also create a file called `questions_vocab.rb` with this content:
 ```ruby
-class QuestionsVocab < RDF::Vocabulary("http://example.com/ontologies/QuestionsAndAnswers/0.1/")
+class QuestionsVocab < RDF::Vocabulary("http://example.com/ontologies/QuestionsAndAnswers/0.1/") 
   property :Question
   property :Answer  
   property :askedQuestion
