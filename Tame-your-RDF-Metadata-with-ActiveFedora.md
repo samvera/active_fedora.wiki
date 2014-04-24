@@ -24,6 +24,8 @@ _Please update this wiki to reflect any other versions that have been tested._
 1. [[Lesson: Define a custom Vocabulary (AF7)]]
 1. [[Lesson: Define a Complex Network of Related RDF Types (AF7)]]
 1. [[Lesson: Using Rails Nested Attributes behavior to modify Nested Nodes (AF7)]]
+1. [[Lesson: Use Rails fields_for helper to Create Forms that Edit Complex Nested RDF Graphs (AF7)]]
+
 
 ## Lessons (ActiveFedora 6)
 
