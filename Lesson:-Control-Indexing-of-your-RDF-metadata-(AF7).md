@@ -25,8 +25,10 @@ As you can see the default behavior is an empty hash. Nothing will be indexed in
 class DublinCoreDatastream < ActiveFedora::NtriplesRDFDatastream
   property :title, predicate: RDF::DC.title do |index|
     index.as :sortable, searchable
+  end
   property :created, predicate: RDF::DC.created do |index|
     index.as :stored_searchable
+  end
   #...
 end
 class MyObj < ActiveFedora::Base
