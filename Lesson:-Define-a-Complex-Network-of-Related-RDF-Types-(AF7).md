@@ -43,15 +43,12 @@ Create a file called `member.rb` with this content:
 ```ruby
 require "active-fedora"
 require  "./questions_vocab.rb"
-class Member
-  include ActiveFedora::RdfObject
-  rdf_type "http://xmlns.com/foaf/0.1/Person"
-  map_predicates do |map|
-    map.nick(in: RDF::FOAF)
-    map.givenName(in: RDF::FOAF)
-    map.familyName(in: RDF::FOAF)
-    map.questions(to: "askedQuestion", in: QuestionsVocab, class_name: "Question")
-  end
+class Member < ActiveFedora::Rdf::Resource
+  configure type: RDF::FOAF.Person
+  property :nick, predicate: RDF::FOAF.nick
+  property :givenName, predicate: RDF::FOAF.givenName
+  property :familyName, predicate: RDF::FOAF.familyName
+  property :questions, predicate: QuestionsVocab.askedQuestion, class_name: QuestionsVocab.Question
 end
 ```
 
