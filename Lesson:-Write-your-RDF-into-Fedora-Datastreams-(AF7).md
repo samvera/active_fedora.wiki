@@ -7,7 +7,6 @@ class DublinCoreDatastream < ActiveFedora::NtriplesRDFDatastream
   property :title, predicate: RDF::DC.title
   property :created, predicate: RDF::DC.created
   #...
-  end
 end
 ```
 
