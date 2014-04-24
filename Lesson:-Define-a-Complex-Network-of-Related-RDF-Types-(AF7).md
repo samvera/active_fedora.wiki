@@ -84,7 +84,7 @@ First, define the `Question` class as an RDF Type by creating a file called `que
 
 ```ruby
 require "active-fedora"
-require "./vocabularies/questions_vocab"
+require "./questions_vocab"
 class Question < ActiveFedora::Rdf::Resource
   configure type: QuestionsVocab.Question
   property :title, predicate: RDF::DC.title
