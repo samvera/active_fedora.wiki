@@ -85,14 +85,11 @@ First, define the `Question` class as an RDF Type by creating a file called `que
 ```ruby
 require "active-fedora"
 require "./vocabularies/questions_vocab"
-class Question
-  include ActiveFedora::RdfObject
-  rdf_type QuestionsVocab.Question
-  map_predicates do |map|
-    map.title(in: RDF::DC)
-    map.description(in: RDF::DC)
-    map.answers(to: "hasAnswer", in: QuestionsVocab)
-  end
+class Question < ActiveFedora::Rdf::Resource
+  configure type: QuestionsVocab.Question
+  property :title, predicate: RDF::DC.title
+  property :description, predicate: RDF::DC.description
+  property :answers, predicate: QuestionsVocab.hasAnswer
 end
 ```
 
@@ -101,7 +98,7 @@ Now that we've created our `Question` class, we can use it.  However, we can't s
 ```ruby
 require "./question"
 require "./member.rb"
-member = Member.new(RDF::Graph.new)
+member = Member.new
  => #<Member:0x007f9d2d868630 @graph=#<RDF::Graph:0x3fce96c2375c(default)>, @rdf_subject=#<RDF::Node:0x3fce95ba9a70(_:g70156507847280)>> 
 member.nick = "thenick"
  => "thenick" 
