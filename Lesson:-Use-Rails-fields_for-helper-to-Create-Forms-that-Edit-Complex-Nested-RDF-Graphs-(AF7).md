@@ -1,6 +1,6 @@
 # Jim Coble is editing
 
-This lesson is known to work with active-fedora version 6.1.1.   
+This lesson is known to work with active-fedora version 7.0.2.   
 _Please update this wiki to reflect any other versions that have been tested._
 
 # Goals
@@ -16,4 +16,4 @@ There's a great Railscast on nested forms called [
 Watch that.  You can do the same things with RDF nodes. 
 
 # Next Step
-Go on to [[Lesson: write your rdf into fedora datastreams]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
+Go on to [[Lesson: write your rdf into fedora datastreams]] or return to the [[Tame your RDF Metadata with ActiveFedora (AF7)]] landing page.
