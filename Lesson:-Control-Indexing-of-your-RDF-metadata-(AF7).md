@@ -4,11 +4,9 @@ Every ActiveFedora datastream can make a representation of itself to store in so
 
 ```ruby
 class DublinCoreDatastream < ActiveFedora::NtriplesRDFDatastream
-  map_predicates do |map|
-    map.title(in: RDF::DC)
-    map.created(in: RDF::DC)
-    #...
-  end
+  property :title, predicate: RDF::DC.title
+  property :created, predicate: RDF::DC.created
+  #...
 end
 class MyObj < ActiveFedora::Base
   has_metadata 'descMetadata', type: DublinCoreDatastream
