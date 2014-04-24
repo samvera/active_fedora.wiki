@@ -66,8 +66,7 @@ In the console, create a Member object and add a couple questions to it:
 
 ```ruby
 require "./member"
-graph = RDF::Graph.new
-m = Member.new(graph)
+m = Member.new
 m.questions << "Who am I?"
 => ["Who am I?"]
 m.questions << "What am I doing here?"
