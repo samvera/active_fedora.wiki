@@ -66,15 +66,14 @@ In the console, create a Member object and add a couple questions to it:
 require "./member"
 m = Member.new
 m.questions << "Who am I?"
-=> ["Who am I?"]
 m.questions << "What am I doing here?"
-=> ["What am I doing here?"]
 m.questions
+=> ["Who am I?", "What am I doing here?"] 
 ```
 
-Oh no! ArgumentError!
+That worked! ...Huh? Those aren't of type QuestionsVocab.Question! Defining something of a certain class type DOES NOT actually enforce restrictions on that property. It only says that is how you intend to interact with that triple and will actually take any RDF value. 
 
-The resulting graph contains Questions as literals, such as the string "Who am I?".  We want them to be Question nodes that conform to a specific RDF Type that we've defined.  In order to enable that, we need to create the class for that `Question` RDF Type and specify in our `Member` class that its `:questions` predicate should point to `Question` nodes.
+The resulting graph in this case contained Questions as literals, such as the string "Who am I?".  We want them to be Question nodes that conform to a specific RDF Type that we've defined.  In order to enable that, we need to create the class for that `Question` RDF Type and specify in our `Member` class that its `:questions` predicate should point to `Question` nodes.
 
 ## Step: Define the Question RDF Type and Set up Association from Members to Questions
 
