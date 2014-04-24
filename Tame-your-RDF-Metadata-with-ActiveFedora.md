@@ -22,6 +22,7 @@ _Please update this wiki to reflect any other versions that have been tested._
 1. [[Install ActiveFedora]]
 1. [[Lesson: Use RDF to represent flat metadata like Dublin Core (AF7)]]
 1. [[Lesson: Define a custom Vocabulary (AF7)]]
+1. [[Lesson: Define a Complex Network of Related RDF Types (AF7)]]
 
 ## Lessons (ActiveFedora 6)
 
