@@ -63,6 +63,7 @@ asset = DublinCoreAsset.new(subject)
 >> asset.color_depth = "32bit"
 => "32bit"
 >> puts asset.dump :ntriples
+<http://example.com/1234> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.mydomain.mn/metadata/ontologies/foo#SpecialAsset> .
 <http://example.com/1234> <http://purl.org/dc/terms/title> "A picture of a waterfall" .
 <http://example.com/1234> <http://projecthydra.org/images#height> "1028px" .
 <http://example.com/1234> <http://projecthydra.org/images#width> "800px" .
