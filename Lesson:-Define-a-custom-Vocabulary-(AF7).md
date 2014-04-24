@@ -29,20 +29,20 @@ require "./lib/rdf_vocabularies/image"
 
 Let's add these properties to our class:
 ```ruby
-class DublinCoreAsset
-  include ActiveFedora::RdfObject 
-  map_predicates do |map|
-    map.title(in: RDF::DC)
-    map.creator(in: RDF::DC)
-    map.contributor(in: RDF::DC)
-    map.date(in: RDF::DC)
-    map.subject(in: RDF::DC)
-    map.relation(in: RDF::DC)
-    map.height(in: ImageVocabulary)
-    map.width(in: ImageVocabulary)
-    map.color_depth(in: ImageVocabulary)
-  end
-end
+ require "active-fedora"
+   
+   class DublinCoreAsset < ActiveFedora::Rdf::Resource
+     configure type: RDF::URI('http://www.mydomain.mn/metadata/ontologies/foo#SpecialAsset'), base_uri: 'info:fedora'
+     property :title, predicate: RDF::DC.title
+     property :creator, predicate: RDF::DC.creator
+     property :contributor, predicate: RDF::DC.contributor
+     property :date, predicate: RDF::DC.date
+     property :subject, predicate: RDF::DC.subject
+     property :relation, predicate: RDF::DC.relation
+     property :height, predicate: ImageVocabulary.height
+     property :width, predicate: ImageVocabulary.width
+     property :color_depth, predicate: ImageVocabulary.color_depth
+ end
 ```
 
 Restart the console session and require the new files.  Then when we instantiate the DublinCoreAsset, we can assign values to the properties:
@@ -50,11 +50,9 @@ Restart the console session and require the new files.  Then when we instantiate
 ```ruby
 require "./lib/rdf_vocabularies/image"
 require "./lib/rdf_types/dublin_core_asset"
-graph = RDF::Graph.new
-=> #<RDF::Graph:0x3fe8298e01c4(default)>
 subject = RDF::URI('http://example.com/1234')
 => #<RDF::URI:0x3fe82995c01c URI:http://example.com/1234>
-asset = DublinCoreAsset.new(graph, subject)
+asset = DublinCoreAsset.new(subject)
 => #<DublinCoreAsset:0x007fd0532c9658 @graph=#<RDF::Graph:0x3fe8298e01c4(default)>, @rdf_subject=#<RDF::URI:0x3fe82995c01c URI:http://example.com/1234>>
 >> asset.title="A picture of a waterfall"
 => "A picture of a waterfall"
@@ -64,7 +62,7 @@ asset = DublinCoreAsset.new(graph, subject)
 => "800px"
 >> asset.color_depth = "32bit"
 => "32bit"
->> puts asset.graph.dump(:ntriples)
+>> puts asset.dump :ntriples
 <http://example.com/1234> <http://purl.org/dc/terms/title> "A picture of a waterfall" .
 <http://example.com/1234> <http://projecthydra.org/images#height> "1028px" .
 <http://example.com/1234> <http://projecthydra.org/images#width> "800px" .
