@@ -4,10 +4,9 @@ Once you've defined your RDF terminology, converting it into a Fedora datastream
 
 ```ruby 
 class DublinCoreDatastream < ActiveFedora::NtriplesRDFDatastream
-  map_predicates do |map|
-    map.title(in: RDF::DC)
-    map.created(in: RDF::DC)
-    #...
+  property :title, predicate: RDF::DC.title
+  property :created, predicate: RDF::DC.created
+  #...
   end
 end
 ```
