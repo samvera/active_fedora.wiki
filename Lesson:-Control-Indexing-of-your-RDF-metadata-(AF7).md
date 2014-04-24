@@ -78,4 +78,4 @@ Solrizer gives us some macros that help build the appropriate shortcuts:
 
 
 # Next Step
-Go on to [[Lesson: using typed predicates in your models]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
+Go on to [[Lesson: using typed predicates in your models (AF7)]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
