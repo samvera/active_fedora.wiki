@@ -72,4 +72,4 @@ asset = DublinCoreAsset.new(subject)
 ```
 
 # Next Step
-Go on to [[Lesson: Define a Complex Network of Related RDF Types (AF7)]] or return to the [[Tame your RDF Metadata with ActiveFedora (AF7)]] landing page.
+Go on to [[Lesson: Define a Complex Network of Related RDF Types (AF7)]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
