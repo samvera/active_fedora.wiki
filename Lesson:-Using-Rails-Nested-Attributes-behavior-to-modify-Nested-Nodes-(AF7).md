@@ -72,7 +72,7 @@ In the previous step, we told Member nodes to accept nested attributes for quest
 In the console, pass the 
 
 ```
-require "./member.rb"
+require "./lib/rdf_types/member.rb"
 member = Member.new(RDF::Graph.new)
 params = {
   member: {
