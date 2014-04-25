@@ -1,12 +1,12 @@
 #Jim Coble updating
 
-Rails has a particular pattern for updating objects across associations.  For example, if I have a web form for editing a Member object and the form allows me to create/update Questions and Answers belonging to that Member, I can update the Member and any/all of its Questions and Answers with a single Hash (ie. a single set of POST parameters).   In Rails, this is called "nested attributes" behavior.  If you read the existing documentation for nested attributes in ActiveRecord, you will find that our RDF Nodes behave in similar ways.
+Rails has a particular pattern for updating objects across associations.  For example, if I have a web form for editing a Member object and the form allows me to create/update Questions and Answers belonging to that Member, I can update the Member and any/all of its Questions and Answers with a single Hash (ie. a single set of POST parameters).   In Rails, this is called "nested attributes" behavior.  If you read the existing documentation for nested attributes in ActiveRecord, you will find that our RDF Resources behave in similar ways.
 
 # Steps
 
 ## Step: Set up the RDF Types
 
-Follow the steps in [[Lesson: Define a Complex Network of Related RDF Types]] to set up the Member, Question and Answer types.
+Follow the steps in [[Lesson: Define a Complex Network of Related RDF Types (AF7)]] to set up the Member, Question and Answer types.
 
 ## Step: Add Nested Attributes behaviors to your Classes
 
