@@ -34,16 +34,13 @@ Example `question.rb`:
 
 ```ruby
 require "active-fedora"
-require "./vocabularies/questions_vocab"
-require  "./answer.rb"
-class Question
-  include ActiveFedora::RdfObject
-  rdf_type QuestionsVocab.Question
-  map_predicates do |map|
-    map.title(in: RDF::DC)
-    map.description(in: RDF::DC)
-    map.answers(to: "hasAnswer", in: QuestionsVocab, class_name: "Answer")
-  end
+require "./lib/rdf_vocabularies/questions_vocab"
+require  "./lib/rdf_types/answer.rb"
+class Question < ActiveFedora::Rdf::Resource
+  configure :type => QuestionsVocab.Question
+  property :title, :predicate => RDF::DC.title
+  property :description, :predicate => RDF::DC.description
+  property :answers, :predicate => QuestionsVocab.hasAnswer, :class_name => "Answer"
   accepts_nested_attributes_for :answers
 end
 ```
