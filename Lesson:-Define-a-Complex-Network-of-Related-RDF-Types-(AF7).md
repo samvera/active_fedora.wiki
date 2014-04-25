@@ -115,7 +115,7 @@ member.questions.build
  => #<Question:0x1bf99f0(default)> 
 member.questions[1].title = "Why am I doing this?"
  => "Why am I doing this?" 
-puts member.questions
+member.questions
  => [#<Question:0xaca724(default)>, #<Question:0xbcd720(default)>]
 puts member.graph.dump(:ntriples)
 _:g70156507847280 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
