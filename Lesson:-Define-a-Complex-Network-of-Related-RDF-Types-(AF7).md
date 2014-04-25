@@ -45,7 +45,7 @@ class Member < ActiveFedora::Rdf::Resource
   property :nick, :predicate => RDF::FOAF[:nick]
   property :givenName, :predicate => RDF::FOAF[:givenName]
   property :familyName, :predicate => RDF::FOAF[:familyName]
-  property :questions, :predicate => QuestionsVocab.askedQuestion, :class_name => QuestionsVocab.Question
+  property :questions, :predicate => QuestionsVocab.askedQuestion, :class_name => Question
 end
 ```
 
@@ -110,12 +110,13 @@ first_question.title = "What's the difference between rdf:value and rdf:property
  => "What's the difference between rdf:value and rdf:property?" 
 member.questions << first_question
  => nil
-second_question = Question.new
+#Alternate way to make a second question...
+member.questions.build
  => #<Question:0x1bf99f0(default)> 
-second_question.title = "Why am I doing this?"
+member.questions[1].title = "Why am I doing this?"
  => "Why am I doing this?" 
-member.questions << second_question
- => nil
+puts member.questions
+ => [#<Question:0xaca724(default)>, #<Question:0xbcd720(default)>]
 puts member.graph.dump(:ntriples)
 _:g70156507847280 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
 _:g70156507847280 <http://xmlns.com/foaf/0.1/nick> "thenick" .
@@ -130,9 +131,9 @@ _:g70276151434180 <http://purl.org/dc/terms/title> "Why am I doing this?" .
  => nil 
 ```
 
-For each question, we have instantiated it, updated its metadata, and added it to our member.questions using the standard syntax of "<<". We can then access these added questions using the standard methods such as `first` and `[1]` to access individual questions and modify them.
+For the first question, we have instantiated it, updated its metadata, and added it to our member.questions using the standard syntax of "<<". We can then access these added questions using the standard methods such as `first` and `[0]` to access individual questions and modify them.
 
-Note that there is an alternative way not shown to add these questions using the `.build` method on `member.questions` to create the question node and then set the title of the question node using standard methods like `first` and `[1]`.
+Note that there is an alternative way to add a question using the `.build` method on `member.questions` to create the question node and then set the title of the question node using standard methods like `last` and `[1]`.
 
 Now we need to create the `Answer` RDF Type and make Questions point at it, just like Members point at the `Question` RDF Type
 
