@@ -27,6 +27,7 @@ _Please update this wiki to reflect any other versions that have been tested._
 1. [[Lesson: Use Rails fields_for helper to Create Forms that Edit Complex Nested RDF Graphs (AF7)]]
 1. [[Lesson: Write your RDF into Fedora Datastreams (AF7)]]
 1. [[Lesson: Control Indexing of your RDF metadata (AF7)]]
+1. [[Lesson: Using typed predicates in your models (AF7)]]
 
 ## Lessons (ActiveFedora 6)
 
