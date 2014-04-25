@@ -143,19 +143,16 @@ Create a file called `answer.rb` with this content:
 ```ruby
 require "active-fedora"
 require "./questions_vocab"
-class Answer
-  include ActiveFedora::RdfObject
-  rdf_type QuestionsVocab.Answer
-  map_predicates do |map|
-    map.description(in: RDF::DC)
-  end
+class Answer < ActiveFedora::Rdf::Resource
+  configure :type => QuestionsVocab.Answer
+  property :description, :predicate => RDF::DC.description
 end
 ```
 
-And update `Question.rb` to specify a `class_name` for the `.answers` predicate.
+And update `question.rb` to specify a `class_name` for the `.answers` predicate.
 
 ```ruby
-map.answers(to: "hasAnswer", in: QuestionsVocab, class_name: "Answer")
+property :answers, :predicate => QuestionsVocab.hasAnswer, :class_name => "Answer"
 ```
 
 Now play around in the console
@@ -165,9 +162,16 @@ Now play around in the console
 require "./answer"
 require "./question"
 require "./member"
-member = Member.new(RDF::Graph.new)
-member.questions.build
-member.questions.first.answers.build
+member = Member.new
+ => #<Member:0x144e9a8(default)> 
+the_question = Question.new
+ => #<Question:0x146e9b0(default)> 
+the_answer = Answer.new
+ => #<Answer:0x148b830(default)>
+the_question.answers << the_answer
+ => nil 
+member.questions << the_question
+ => nil
 member.questions.first.answers.first.description = "Because I said so."
 puts member.graph.dump(:ntriples)
 _:g70335216387980 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
