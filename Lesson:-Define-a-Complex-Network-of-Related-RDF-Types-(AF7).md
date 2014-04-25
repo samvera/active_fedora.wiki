@@ -131,7 +131,9 @@ _:g70276151434180 <http://purl.org/dc/terms/title> "Why am I doing this?" .
  => nil 
 ```
 
-Note that for every new question that's added to our member, we must call `.build` to create the question node, then set the title of the question node to the actual question.  The `questions` method that `Member` calls is an array of questions, so we can use the standard methods such as `first` and `[1]` to access individual questions and create or update their titles.
+For each question, we have instantiated it, updated its metadata, and added it to our member.questions using the standard syntax of "<<". We can then access these added questions using the standard methods such as `first` and `[1]` to access individual questions and modify them.
+
+Note that there is an alternative way not shown to add these questions using the `.build` method on `member.questions` to create the question node and then set the title of the question node using standard methods like `first` and `[1]`.
 
 Now we need to create the `Answer` RDF Type and make Questions point at it, just like Members point at the `Question` RDF Type
 
