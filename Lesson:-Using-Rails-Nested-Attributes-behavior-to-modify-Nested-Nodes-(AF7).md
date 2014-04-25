@@ -113,10 +113,10 @@ In the previous step, the value of `questions_attributes` was a Hash and `answer
 
 In the console
 ```
-require "./member.rb"
-member = Member.new(RDF::Graph.new)
+require "./lib/rdf_types/member.rb"
+member = Member.new
 member.attributes = {questions_attributes: [{title: "What's my question?"}]}
-puts member.graph.dump(:ntriples)
+puts member.dump(:ntriples)
 _:g70249387018280 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
 _:g70249387018280 <http://example.com/ontologies/QuestionsAndAnswers/0.1/askedQuestion> _:g70249388263360 .
 _:g70249388263360 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ontologies/QuestionsAndAnswers/0.1/Question> .
