@@ -117,7 +117,7 @@ member.questions[1].title = "Why am I doing this?"
  => "Why am I doing this?" 
 member.questions
  => [#<Question:0xaca724(default)>, #<Question:0xbcd720(default)>]
-puts member.graph.dump(:ntriples)
+puts member.dump(:ntriples)
 _:g70156507847280 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
 _:g70156507847280 <http://xmlns.com/foaf/0.1/nick> "thenick" .
 _:g70156507847280 <http://xmlns.com/foaf/0.1/givenName> "Julius" .
@@ -173,7 +173,7 @@ the_question.answers << the_answer
 member.questions << the_question
  => nil
 member.questions.first.answers.first.description = "Because I said so."
-puts member.graph.dump(:ntriples)
+puts member.dump(:ntriples)
 _:g70335216387980 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
 _:g70335216387980 <http://example.com/ontologies/QuestionsAndAnswers/0.1/askedQuestion> _:g70335218352900 .
 _:g70335218352900 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ontologies/QuestionsAndAnswers/0.1/Question> .
