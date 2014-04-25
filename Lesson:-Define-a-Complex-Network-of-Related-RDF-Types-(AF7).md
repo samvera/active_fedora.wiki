@@ -1,4 +1,3 @@
-#Steven Anderson updating.
 # Explanation
 
 This lesson will show ways to work with complex networks of related RDF Types.  You may need these features in order to work with RDF content like MADS metadata, which specifies deep trees of linked data structures, or you may need it to work with your own custom networks of linked content.  
