@@ -18,17 +18,14 @@ Example `member.rb`:
 
 ```ruby
 require "active-fedora"
-require "./vocabularies/questions_vocab"
-require  "./question.rb"
-class Member
-  include ActiveFedora::RdfObject
-  rdf_type "http://xmlns.com/foaf/0.1/Person"
-  map_predicates do |map|
-    map.nick(in: RDF::FOAF)
-    map.givenName(in: RDF::FOAF)
-    map.familyName(in: RDF::FOAF)
-    map.questions(to: "askedQuestion", in: QuestionsVocab, class_name: "Question")
-  end
+require  "./lib/rdf_vocabularies/questions_vocab.rb"
+require  "./lib/rdf_types/question.rb"
+class Member < ActiveFedora::Rdf::Resource
+  configure :type => RDF::FOAF.Person
+  property :nick, :predicate => RDF::FOAF[:nick]
+  property :givenName, :predicate => RDF::FOAF[:givenName]
+  property :familyName, :predicate => RDF::FOAF[:familyName]
+  property :questions, :predicate => QuestionsVocab.askedQuestion, :class_name => "Question"
   accepts_nested_attributes_for :questions
 end
 ```
