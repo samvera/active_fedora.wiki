@@ -17,7 +17,7 @@ cd af-tutorial
 
 ### Step 2: Create a Gemfile for the project
 
-Using whichever editor you prefer, create a file (in ac-tutorial directory) called Gemfile with the following contents:
+Using whichever editor you prefer, create a file (in af-tutorial directory) called Gemfile with the following contents:
 
 ```ruby
 source 'http://rubygems.org'
