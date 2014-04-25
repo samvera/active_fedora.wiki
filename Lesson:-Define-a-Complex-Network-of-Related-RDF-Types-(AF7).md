@@ -39,7 +39,7 @@ We will use a custom Vocabulary and custom predicate to represent the relationsh
 Create a file called `member.rb` in the `lib/rdf_types` folder with this content:
 ```ruby
 require "active-fedora"
-require  "../rdf_vocabularies/questions_vocab.rb"
+require  "./lib/rdf_vocabularies/questions_vocab.rb"
 class Member < ActiveFedora::Rdf::Resource
   configure :type => RDF::FOAF.Person
   property :nick, :predicate => RDF::FOAF[:nick]
@@ -49,7 +49,7 @@ class Member < ActiveFedora::Rdf::Resource
 end
 ```
 
-Also create a file called `questions_vocab.rb` in the `lib/rdf_vocabularies` with this content:
+Also create a file called `questions_vocab.rb` in the `lib/rdf_vocabularies` folder with this content:
 ```ruby
 class QuestionsVocab < RDF::Vocabulary("http://example.com/ontologies/QuestionsAndAnswers/0.1/") 
   property :Question
@@ -76,11 +76,11 @@ The resulting graph in this case contained Questions as literals, such as the st
 
 ## Step: Define the Question RDF Type and Set up Association from Members to Questions
 
-First, define the `Question` class as an RDF Type by creating a file called `question.rb` with this content:
+First, define the `Question` class as an RDF Type by creating a file called `question.rb` in the `lib/rdf_types` folder with this content:
 
 ```ruby
 require "active-fedora"
-require "./questions_vocab"
+require "./lib/rdf_vocabulariesquestions_vocab"
 class Question < ActiveFedora::Rdf::Resource
   configure :type => QuestionsVocab.Question
   property :title, :predicate => RDF::DC.title
