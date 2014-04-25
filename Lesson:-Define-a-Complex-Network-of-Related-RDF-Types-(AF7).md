@@ -105,25 +105,18 @@ member.familyName = "Caesar"
  => "Caesar" 
 member.questions 
  => []
-
-===OLD===
-member.questions.build
- => #<Question:0x007fd4e2080fc0 @graph=#<RDF::Graph:0x3fea7159cfcc(default)>, @rdf_subject=#<RDF::Node:0x3fea710413ac(_:g70276150989740)>> 
-member.questions.first.title = "What's the difference between rdf:value and rdf:property?"
- => "What's the difference between rdf:value and rdf:property?"
-===OLD===
-
 first_question = Question.new
  => #<Question:0x160f9a4(default)> 
 first_question.title = "What's the difference between rdf:value and rdf:property?"
  => "What's the difference between rdf:value and rdf:property?" 
-
-
-
-member.questions.build
- => #<Question:0x007fd4e215af18 @graph=#<RDF::Graph:0x3fea7159cfcc(default)>, @rdf_subject=#<RDF::Node:0x3fea710adbc4(_:g70276151434180)>> 
-member.questions[1].title = "Why am I doing this?"
+member.questions << first_question
+ => nil
+second_question = Question.new
+ => #<Question:0x1bf99f0(default)> 
+second_question.title = "Why am I doing this?"
  => "Why am I doing this?" 
+member.questions << second_question
+ => nil
 puts member.graph.dump(:ntriples)
 _:g70156507847280 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
 _:g70156507847280 <http://xmlns.com/foaf/0.1/nick> "thenick" .
