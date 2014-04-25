@@ -73,7 +73,7 @@ In the console, pass the
 
 ```
 require "./lib/rdf_types/member.rb"
-member = Member.new(RDF::Graph.new)
+member = Member.new
 params = {
   member: {
     nick: "thenick",
@@ -90,7 +90,7 @@ params = {
   }
 }
 member.attributes = params[:member]
-puts member.graph.dump(:ntriples)
+puts member.dump(:ntriples)
 ```
 
 ## Step: Build multiple nodes in a graph by passing an Array of Hashes into `.attributes=`
