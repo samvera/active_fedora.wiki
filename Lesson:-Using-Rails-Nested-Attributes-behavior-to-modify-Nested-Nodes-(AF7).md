@@ -135,7 +135,7 @@ Below are some other examples of how you can use this feature to add nodes to th
 params = {
   member: {
   nick: "thenick",
-  question_attributes: "What's my question?"
+  questions_attributes: "What's my question?"
   }
 }
 member.attributes = params[:member]
