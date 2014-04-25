@@ -36,10 +36,10 @@ We will use a custom Vocabulary and custom predicate to represent the relationsh
 
 ## Step: Define the Member RDF Type and a Custom Vocabulary
 
-Create a file called `member.rb` with this content:
+Create a file called `member.rb` in the `lib/rdf_types` folder with this content:
 ```ruby
 require "active-fedora"
-require  "./questions_vocab.rb"
+require  "../rdf_vocabularies/questions_vocab.rb"
 class Member < ActiveFedora::Rdf::Resource
   configure :type => RDF::FOAF.Person
   property :nick, :predicate => RDF::FOAF[:nick]
@@ -49,7 +49,7 @@ class Member < ActiveFedora::Rdf::Resource
 end
 ```
 
-Also create a file called `questions_vocab.rb` with this content:
+Also create a file called `questions_vocab.rb` in the `lib/rdf_vocabularies` with this content:
 ```ruby
 class QuestionsVocab < RDF::Vocabulary("http://example.com/ontologies/QuestionsAndAnswers/0.1/") 
   property :Question
@@ -62,7 +62,7 @@ end
 In the console, create a Member object and add a couple questions to it:
 
 ```ruby
-require "./member"
+require "./lib/rdf_types/member"
 m = Member.new
 m.questions << "Who am I?"
 m.questions << "What am I doing here?"
@@ -70,7 +70,7 @@ m.questions
 => ["Who am I?", "What am I doing here?"] 
 ```
 
-That worked! ...Huh? Those aren't of type QuestionsVocab.Question! Defining something of a certain class type DOES NOT actually enforce restrictions on that property. It only says that is how you intend to interact with that triple and will actually take any RDF value. 
+That worked! ...Huh? Those aren't of type Question! Defining something of a certain class type DOES NOT actually enforce restrictions on that property. It only says that is how you intend to interact with that triple and will actually take any RDF value. 
 
 The resulting graph in this case contained Questions as literals, such as the string "Who am I?".  We want them to be Question nodes that conform to a specific RDF Type that we've defined.  In order to enable that, we need to create the class for that `Question` RDF Type and specify in our `Member` class that its `:questions` predicate should point to `Question` nodes.
 
