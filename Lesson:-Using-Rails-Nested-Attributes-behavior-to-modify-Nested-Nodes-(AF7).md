@@ -91,6 +91,20 @@ params = {
 }
 member.attributes = params[:member]
 puts member.dump(:ntriples)
+_:g70241353077080 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
+_:g70241353077080 <http://xmlns.com/foaf/0.1/nick> "thenick" .
+_:g70241353077080 <http://xmlns.com/foaf/0.1/givenName> "Julius" .
+_:g70241353077080 <http://xmlns.com/foaf/0.1/familyName> "Caesar" .
+_:g70241353077080 <http://example.com/ontologies/QuestionsAndAnswers/0.1/askedQuestion> _:g70241341460400 .
+_:g70241341859940 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ontologies/QuestionsAndAnswers/0.1/Answer> .
+_:g70241341859940 <http://purl.org/dc/terms/description> "Don't sweat it. I don't know either." .
+_:g70241351081120 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ontologies/QuestionsAndAnswers/0.1/Answer> .
+_:g70241351081120 <http://purl.org/dc/terms/description> "The answer is 42." .
+_:g70241341460400 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ontologies/QuestionsAndAnswers/0.1/Question> .
+_:g70241341460400 <http://purl.org/dc/terms/title> "Where are we?" .
+_:g70241341460400 <http://purl.org/dc/terms/description> "I have no idea how we got here." .
+_:g70241341460400 <http://example.com/ontologies/QuestionsAndAnswers/0.1/hasAnswer> _:g70241341859940 .
+_:g70241341460400 <http://example.com/ontologies/QuestionsAndAnswers/0.1/hasAnswer> _:g70241351081120 .
 ```
 
 ## Step: Build multiple nodes in a graph by passing an Array of Hashes into `.attributes=`
