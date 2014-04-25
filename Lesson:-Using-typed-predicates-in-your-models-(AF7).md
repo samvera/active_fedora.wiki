@@ -4,19 +4,17 @@ Sometimes it is enough to fill in a string containing a date for the created_dat
 
 
 ```ruby
-
 class DublinCoreDatastream < ActiveFedora::NtriplesRDFDatastream
-  map_predicates do |map|
-    map.title(in: RDF::DC)
-    map.created(in: RDF::DC) do |index|
-      index.as :stored_searchable
-      index.type :date
-    end
-    #...
+  property :title, predicate: RDF::DC.title
+  property :created, predicate: RDF::DC.created do |index|
+    index.as :stored_searchable
+    index.type :date
   end
+  #...
 end
 class MyObj < ActiveFedora::Base
   has_metadata 'descMetadata', type: DublinCoreDatastream
+  has_attributes :title, :created, datastream: 'descMetadata', multiple: false
 end
 ```
 
