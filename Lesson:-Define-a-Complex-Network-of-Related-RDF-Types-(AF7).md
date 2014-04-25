@@ -152,7 +152,7 @@ end
 And update `question.rb` to specify a `class_name` for the `.answers` predicate.
 
 ```ruby
-property :answers, :predicate => QuestionsVocab.hasAnswer, :class_name => "Answer"
+property :answers, :predicate => QuestionsVocab.hasAnswer, :class_name => Answer
 ```
 
 Now play around in the console
