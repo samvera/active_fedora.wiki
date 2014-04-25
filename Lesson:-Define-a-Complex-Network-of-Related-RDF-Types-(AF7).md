@@ -45,7 +45,7 @@ class Member < ActiveFedora::Rdf::Resource
   property :nick, :predicate => RDF::FOAF[:nick]
   property :givenName, :predicate => RDF::FOAF[:givenName]
   property :familyName, :predicate => RDF::FOAF[:familyName]
-  property :questions, :predicate => QuestionsVocab.askedQuestion, :class_name => Question
+  property :questions, :predicate => QuestionsVocab.askedQuestion, :class_name => "Question"
 end
 ```
 
@@ -152,7 +152,7 @@ end
 And update `question.rb` to specify a `class_name` for the `.answers` predicate.
 
 ```ruby
-property :answers, :predicate => QuestionsVocab.hasAnswer, :class_name => Answer
+property :answers, :predicate => QuestionsVocab.hasAnswer, :class_name => "Answer"
 ```
 
 Now play around in the console
