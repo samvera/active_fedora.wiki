@@ -92,8 +92,8 @@ end
 Now that we've created our `Question` class, we can use it.  However, we can't simply pass a string to it as we did above.  We first must build the question node before adding the actual content of the question itself.  Open up a new console session and try this out:
 
 ```ruby
-require "./question"
-require "./member.rb"
+require "./lib/rdf_types/question"
+require "./lib/rdf_types/member"
 member = Member.new
  => #<Member:0x007f9d2d868630 @graph=#<RDF::Graph:0x3fce96c2375c(default)>, @rdf_subject=#<RDF::Node:0x3fce95ba9a70(_:g70156507847280)>> 
 member.nick = "thenick"
@@ -139,10 +139,10 @@ Now we need to create the `Answer` RDF Type and make Questions point at it, just
 
 ## Step: Define the Answer RDF Type
 
-Create a file called `answer.rb` with this content:
+Create a file called `answer.rb` in the `lib/rdf_types` folder with this content:
 ```ruby
 require "active-fedora"
-require "./questions_vocab"
+require "./lib/rdf_vocabularies/questions_vocab"
 class Answer < ActiveFedora::Rdf::Resource
   configure :type => QuestionsVocab.Answer
   property :description, :predicate => RDF::DC.description
@@ -159,9 +159,9 @@ Now play around in the console
 
 
 ```ruby
-require "./answer"
-require "./question"
-require "./member"
+require "./lib/rdf_types/answer"
+require "./lib/rdf_types/question"
+require "./lib/rdf_types/member"
 member = Member.new
  => #<Member:0x144e9a8(default)> 
 the_question = Question.new
