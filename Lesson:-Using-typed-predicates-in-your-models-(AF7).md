@@ -1,5 +1,3 @@
-# Jim Coble is editing this
-
 Sometimes it is enough to fill in a string containing a date for the created_date, but in this case, let's say we want to store the field into solr with a date type. We can declare the type of a field by giving the field a block that asserts the type is `:date`:
 
 
