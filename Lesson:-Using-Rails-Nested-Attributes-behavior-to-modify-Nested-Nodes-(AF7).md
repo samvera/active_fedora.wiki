@@ -56,14 +56,14 @@ For example, here's a Hash that we can use to create a Member with one Question 
     nick: "thenick",
     givenName: "Julius",
     familyName: "Caesar",
-    questions_attributes: [{
+    questions_attributes: { '1' => {
       title: "Where are we?",
       description: "I have no idea how we got here.",
       answers_attributes: [
         {description: "Don't sweat it. I don't know either."},
         {description: "The answer is 42."}
       ]
-    }]
+    } }
   }
 }
 ```
@@ -79,14 +79,14 @@ params = {
     nick: "thenick",
     givenName: "Julius",
     familyName: "Caesar",
-    questions_attributes: [{
+    questions_attributes: { '1' => {
       title: "Where are we?",
       description: "I have no idea how we got here.",
       answers_attributes: [
         {description: "Don't sweat it. I don't know either."},
         {description: "The answer is 42."}
       ]
-    }]
+    } }
   }
 }
 member.attributes = params[:member]
