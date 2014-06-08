@@ -87,7 +87,7 @@ asset.contributor << "Sgt Labdirector"
 # => ["Sgt Labdirector"] 
 asset.subject = ["repositories", "small data"]
 # => ["repositories", "small data"] 
-puts asset.graph.dump(:ntriples)
+puts asset.dump(:ntriples)
 # <http://example.com/1234> <http://purl.org/dc/terms/title> "My title" .
 # <http://example.com/1234> <http://purl.org/dc/terms/creator> "Sally Creator" .
 # <http://example.com/1234> <http://purl.org/dc/terms/contributor> "Billy Contributor" .
