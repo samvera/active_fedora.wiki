@@ -84,7 +84,10 @@ asset.creator = "Sally Creator"
 asset.contributor = "Billy Contributor"
 # => "Billy Contributor" 
 asset.contributor << "Sgt Labdirector"
-# => ["Sgt Labdirector"] 
+# => nil 
+# but
+asset.contributor
+# => ["Billy Contributor", "Sgt Labdirector"] 
 asset.subject = ["repositories", "small data"]
 # => ["repositories", "small data"] 
 puts asset.dump(:ntriples)
