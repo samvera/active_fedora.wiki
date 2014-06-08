@@ -151,7 +151,7 @@ asset.dump :ntriples
 As you can see, even before we add any assertions our node has an rdf:type assertion pointing to the URI we specified.
 
 ## Step: Use an RDF Datastream and create a Fedora asset
-Resources can be associated with a Fedora object through an RDFDatastream. Create a new datastream in ``app/models/datastreams``:
+Resources can be associated with a Fedora object through an RDFDatastream. Create a new datastream in ``app/models/datastreams/dublin_core_datastream.rb``:
 
 ```
 mkdir -p app/models/datastreams
