@@ -70,9 +70,8 @@ asset.title
 
 Now look at the graph again
 ```
-puts asset.dump(:ntriples)
-# <http://example.com/1234> <http://purl.org/dc/terms/title> "My title" .
-# => nil 
+asset.dump(:ntriples)
+# => "<http://example.com/1234> <http://purl.org/dc/terms/title> \"My title\" .\n"  
 ```
 
 Now there's an assertion that our resource (identified by `<http://example.com/1234>` in this example) has a dc:title that is the String literal "My title".
