@@ -47,6 +47,7 @@ require "./lib/rdf_types/dublin_core_asset"
 Now create a new DublinCoreAsset resource and inspect its graph.
 ```
 subject = RDF::URI('http://example.com/1234')
+# => #<RDF::URI:0x234f8a8 URI:http://example.com/1234> 
 asset = DublinCoreAsset.new(subject)
 # => #<DublinCoreAsset:0x3f8748eb229c(default)>
 asset.dump(:ntriples)
