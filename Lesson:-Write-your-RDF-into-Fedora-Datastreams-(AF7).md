@@ -27,8 +27,8 @@ That's all there is to it.  The `has_metadata` asserts that we have a datastream
 Here's how we can interact with our new object:
 
 ```ruby
-require "./dublin_core_datastream.rb"
-require "./myobj.rb"
+require "./app/models/datastreams/dublin_core_datastream"
+require "./app/models/my_obj"
 m = MyObj.new
 => #<MyObj pid: nil, title: nil, created: nil>
 m.title = "One Hundred Years of Solitude"
@@ -41,6 +41,12 @@ m.inspect
 => "#<MyObj pid: \"changeme:7224\", title: \"One Hundred Years of Solitude\", created: \"1967\">"
 m.title
 => "One Hundred Years of Solitude"
+m.dump :ntriples
+=> "_:g70247429361520 <http://purl.org/dc/terms/title> \"One Hundred Years of Solitude\" .\n_:g70247429361520 <http://purl.org/dc/terms/created> \"1967\" .\n"
+m.save
+=> true
+m.inspect
+=> "#<MyObj pid: \"changeme:7224\", title: \"One Hundred Years of Solitude\", created: \"1967\">"
 ```
 
 
