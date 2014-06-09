@@ -132,32 +132,32 @@ Notice that it built a Question node for you and added the text we provided into
 
 Below are some other examples of how you can use this feature to add nodes to the graph.
 
-... you can use Hashes of values ...
+> ... you can use Hashes of values ...
 
 
-```ruby
-params = {
-  member: {
-  nick: "thenick",
-  questions_attributes: "What's my question?"
-  }
-}
-member.attributes = params[:member]
-```
+> ```ruby
+> params = {
+>   member: {
+>   nick: "thenick",
+>   questions_attributes: "What's my question?"
+>   }
+> }
+> member.attributes = params[:member]
+> ```
 
-You can also mix & match.  
-```ruby
-params = {
-  member: {
-  nick: "thenick",
-  question_attributes: {
-    title: "What's my question?",
-    answer_attributes: "It doesn't matter."
-  }
- }
-}
-member.attributes = params[:member]
-```
+> You can also mix & match.  
+> ```ruby
+> params = {
+>   member: {
+>   nick: "thenick",
+>   question_attributes: {
+>     title: "What's my question?",
+>     answer_attributes: "It doesn't matter."
+>   }
+>  }
+> }
+> member.attributes = params[:member]
+> ```
 
 ## Step: Change the default write point for values passed into nested attributes
 
@@ -198,7 +198,7 @@ end
 ```
 
 Now in the console, create a Member node and set its attributes with a String
-```
+```ruby
 require "./member.rb"
 member = Member.new(RDF::Graph.new)
 member.attributes = "The Provided Value"
