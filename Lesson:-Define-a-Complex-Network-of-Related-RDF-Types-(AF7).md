@@ -41,11 +41,11 @@ Create a file called `member.rb` in the `lib/rdf_types` folder with this content
 require "active-fedora"
 require  "./lib/rdf_vocabularies/questions_vocab.rb"
 class Member < ActiveFedora::Rdf::Resource
-  configure :type => RDF::FOAF.Person
-  property :nick, :predicate => RDF::FOAF[:nick]
-  property :givenName, :predicate => RDF::FOAF[:givenName]
-  property :familyName, :predicate => RDF::FOAF[:familyName]
-  property :questions, :predicate => QuestionsVocab.askedQuestion, :class_name => "Question"
+  configure type: RDF::FOAF.Person
+  property :nick, predicate: RDF::FOAF.nick
+  property :givenName, predicate: RDF::FOAF.givenName
+  property :familyName, predicate: RDF::FOAF.familyName
+  property :questions, predicate: QuestionsVocab.askedQuestion, class_name: "Question"
 end
 ```
 
@@ -81,11 +81,12 @@ First, define the `Question` class as an RDF Type by creating a file called `que
 ```ruby
 require "active-fedora"
 require "./lib/rdf_vocabularies/questions_vocab"
+
 class Question < ActiveFedora::Rdf::Resource
-  configure :type => QuestionsVocab.Question
-  property :title, :predicate => RDF::DC.title
-  property :description, :predicate => RDF::DC.description
-  property :answers, :predicate => QuestionsVocab.hasAnswer
+  configure type: QuestionsVocab.Question
+  property :title, predicate: RDF::DC.title
+  property :description, predicate: RDF::DC.description
+  property :answers, predicate: QuestionsVocab.hasAnswer
 end
 ```
 
@@ -110,7 +111,7 @@ first_question.title = "What's the difference between rdf:value and rdf:property
  => "What's the difference between rdf:value and rdf:property?" 
 member.questions << first_question
  => nil
-#Alternate way to make a second question...
+# Alternative way to make a second question...
 member.questions.build
  => #<Question:0x1bf99f0(default)> 
 member.questions[1].title = "Why am I doing this?"
@@ -143,16 +144,17 @@ Create a file called `answer.rb` in the `lib/rdf_types` folder with this content
 ```ruby
 require "active-fedora"
 require "./lib/rdf_vocabularies/questions_vocab"
+
 class Answer < ActiveFedora::Rdf::Resource
-  configure :type => QuestionsVocab.Answer
-  property :description, :predicate => RDF::DC.description
+  configure type: QuestionsVocab.Answer
+  property :description, predicate: RDF::DC.description
 end
 ```
 
 And update `question.rb` to specify a `class_name` for the `.answers` predicate.
 
 ```ruby
-property :answers, :predicate => QuestionsVocab.hasAnswer, :class_name => "Answer"
+property :answers, predicate: QuestionsVocab.hasAnswer, class_name: "Answer"
 ```
 
 Now play around in the console
