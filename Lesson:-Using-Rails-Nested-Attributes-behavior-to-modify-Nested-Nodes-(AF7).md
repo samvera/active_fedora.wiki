@@ -71,10 +71,12 @@ For example, here's a Hash that we can use to create a Member with one Question 
 ```
 In the previous step, we told Member nodes to accept nested attributes for questions and told Question nodes to accept nested attributes for answers.  Because we set that up, now when we put `question_attributes` into the Hash of attributes for updating a Member or put `answers_attributes` in the Hash of attributes for updating a Question the info will be used to build/update Question and Answer nodes.
 
-In the console, pass the 
+In the console, pass the attributes to a Member object.
 
-```
-require "./lib/rdf_types/member.rb"
+```ruby
+require "./lib/rdf_types/answer"
+require "./lib/rdf_types/question"
+require "./lib/rdf_types/member"
 member = Member.new
 params = {
   member: {
