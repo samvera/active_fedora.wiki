@@ -115,8 +115,8 @@ _:g70241341460400 <http://example.com/ontologies/QuestionsAndAnswers/0.1/hasAnsw
 
 In the previous step, the value of `questions_attributes` was a Hash and `answers_attributes` was an Array.  This highlights the fact that you can either pass attributes to a _single_ associated node by using a single Hash in one of your `_attributes` keys, or you can pass attributes to _multiple_ associated nodes by using an Array of Hashes in one of the `_attributes` keys.
 
-In the console
-```
+Now try:
+```ruby
 require "./lib/rdf_types/member.rb"
 member = Member.new
 member.attributes = {questions_attributes: [{title: "What's my question?"}]}
