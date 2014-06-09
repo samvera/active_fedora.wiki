@@ -1,10 +1,15 @@
 Once you've defined your RDF terminology, converting it into a Fedora datastream is rather straightforward.  Simply create a datastream that extends either from `ActiveFedora::NtriplesRDFDatastream` or `ActiveFedora::RdfxmlRDFDatastream` depending on your preference for serialization format.  Then copy your `property` statements into the body of the class.  There's no need to say `include ActiveFedora::RdfObject`, that's all taken care of by the superclass.  
 
 ```ruby 
-class DublinCoreDatastream < ActiveFedora::NtriplesRDFDatastream
+class DublinCoreDatastream < ActiveFedora::RDFDatastream
   property :title, predicate: RDF::DC.title
-  property :created, predicate: RDF::DC.created
-  #...
+  property :creator, predicate: RDF::DC.creator
+  property :contributor, predicate: RDF::DC.contributor
+  property :date, predicate: RDF::DC.date
+  property :subject, predicate: RDF::DC.subject
+  property :relation, predicate: RDF::DC.relation
+  property :created, predicate: RDF::DC.created 
+  property :issued, predicate: RDF::DC.issued
 end
 ```
 
