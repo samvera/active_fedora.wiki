@@ -20,12 +20,13 @@ Example `member.rb`:
 require "active-fedora"
 require  "./lib/rdf_vocabularies/questions_vocab.rb"
 require  "./lib/rdf_types/question.rb"
+
 class Member < ActiveFedora::Rdf::Resource
-  configure :type => RDF::FOAF.Person
-  property :nick, :predicate => RDF::FOAF[:nick]
-  property :givenName, :predicate => RDF::FOAF[:givenName]
-  property :familyName, :predicate => RDF::FOAF[:familyName]
-  property :questions, :predicate => QuestionsVocab.askedQuestion, :class_name => "Question"
+  configure type: RDF::FOAF.Person
+  property :nick, predicate: RDF::FOAF.nick
+  property :givenName, predicate: RDF::FOAF.givenName
+  property :familyName, predicate: RDF::FOAF.familyName
+  property :questions, predicate: QuestionsVocab.askedQuestion, class_name: "Question"
   accepts_nested_attributes_for :questions
 end
 ```
@@ -36,11 +37,12 @@ Example `question.rb`:
 require "active-fedora"
 require "./lib/rdf_vocabularies/questions_vocab"
 require  "./lib/rdf_types/answer.rb"
+
 class Question < ActiveFedora::Rdf::Resource
-  configure :type => QuestionsVocab.Question
-  property :title, :predicate => RDF::DC.title
-  property :description, :predicate => RDF::DC.description
-  property :answers, :predicate => QuestionsVocab.hasAnswer, :class_name => "Answer"
+  configure type: QuestionsVocab.Question
+  property :title, predicate: RDF::DC.title
+  property :description, predicate: RDF::DC.description
+  property :answers, predicate: QuestionsVocab.hasAnswer, class_name: "Answer"
   accepts_nested_attributes_for :answers
 end
 ```
@@ -174,7 +176,7 @@ member = Member.new(RDF::Graph.new)
 member.attributes = {questions_attributes: [{title: "What's my question?"}]}
 member.questions.first.title
 # => ["What's my question?"]
-puts member.graph.dump(:ntriples)
+puts member.dump(:ntriples)
 _:g70118938931980 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
 _:g70118938931980 <http://example.com/ontologies/QuestionsAndAnswers/0.1/askedQuestion> _:g70118936714080 .
 _:g70118936714080 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ontologies/QuestionsAndAnswers/0.1/Question> .
@@ -200,7 +202,7 @@ member = Member.new(RDF::Graph.new)
 member.attributes = "The Provided Value"
 member.questions.first.answers.first.description
 # => ["The Provided Value"]
-puts member.graph.dump(:ntriples)
+puts member.dump(:ntriples)
 _:g70350722556420 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://xmlns.com/foaf/0.1/Person> .
 _:g70350722556420 <http://example.com/ontologies/QuestionsAndAnswers/0.1/askedQuestion> _:g70350710431760 .
 _:g70350710431760 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.com/ontologies/QuestionsAndAnswers/0.1/Question> .
