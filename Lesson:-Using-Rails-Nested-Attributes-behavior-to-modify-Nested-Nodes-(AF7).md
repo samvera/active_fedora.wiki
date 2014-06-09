@@ -172,7 +172,7 @@ end
 
 Now create a Question on the console using the nested attributes behavior.
 
-```
+```ruby
 require "./member.rb"
 member = Member.new(RDF::Graph.new)
 member.attributes = {questions_attributes: [{title: "What's my question?"}]}
@@ -191,7 +191,7 @@ Because we specified `default_write_point_for_values` to use the the mapped :tit
 You can also set the `default_write_point_for_values` to be multiple nodes deep.
 
 For the sake of the example, let's say that you want Member nodes to get auto-built with a Question & Answer, putting your string into the answer's description. To do this, add these lines to `member.rb`:
-```
+```ruby
 def default_write_point_for_values
   [:questions, :answers, :description]
 end
