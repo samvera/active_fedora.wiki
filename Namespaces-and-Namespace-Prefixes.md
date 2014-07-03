@@ -38,7 +38,7 @@ while this third one is not:
 </rdf:RDF>
 ```
 
-In the first example, all four XML namespaces are assigned prefixes on the root element of the document. In the second, each predicate is assigned its namespace as a scoped default (applying only to that element and its children). In the third, all predicate-specific namespaces are removed, _destroying the semantic meaning of those predicates_, because an XML element's identity is a _combination_ of its namespace and its name.
+In the first example, all four XML namespaces are assigned prefixes on the root element of the document. In the second, each predicate is assigned its namespace as a scoped default (applying only to that element and its children). In the third, all predicate-specific namespaces are removed, _destroying the semantic meaning of those predicates_, because an XML element's identity is a _combination_ of its namespace URI (_not prefix!_) and its name.
 
 All of the following are true:
 
