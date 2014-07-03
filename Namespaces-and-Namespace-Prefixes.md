@@ -42,7 +42,7 @@ In the first example, all four XML namespaces are assigned prefixes on the root 
 
 All of the following are true:
 
-1. The XPath query `//ns1:hasModel` will give an error against any of these three documents unless the XPath engine (*not* the document) knows that `ns1` is a placeholder for the namespace URI `info:fedora/fedora-system:def/model#`.
+1. The XPath query `//ns1:hasModel` will raise an error against any of these three documents unless the XPath engine (*not* the document) knows that `ns1` is a placeholder for the namespace URI `info:fedora/fedora-system:def/model#`.
 2. The XPath query `//fedora-model:hasModel` will find the `hasModel` assertions in the first two documents, provided the XPath engine has defined `fedora-model` as a prefix for `info:fedora/fedora-system:def/model#`.
 3. The XPath query `//hasModel` will do one of three things:
   * If the XPath engine's default namespace has been set to `info:fedora/fedora-system:def/model#`, it will find the `hasModel` assertions in the first two documents as expected.
