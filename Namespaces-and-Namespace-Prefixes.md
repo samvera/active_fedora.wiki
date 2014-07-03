@@ -40,6 +40,8 @@ while this third one is not:
 
 In the first example, all four XML namespaces are assigned prefixes on the root element of the document. In the second, each predicate is assigned its namespace as a scoped default (applying only to that element and its children). In the third, all predicate-specific namespaces are removed, _destroying the semantic meaning of those predicates_, because an XML element's identity is a _combination_ of its namespace URI (_not prefix!_) and its name.
 
+Furthermore, since RDF doesn't allow unqualified property names, the third example, while perfectly valid XML, isn't even valid RDF.
+
 All of the following are true:
 
 1. The XPath query `//ns1:hasModel` will raise an error against any of these three documents unless the XPath engine (*not* the document) knows that `ns1` is a placeholder for the namespace URI `info:fedora/fedora-system:def/model#`.
