@@ -21,7 +21,7 @@ Using whichever editor you prefer, create a file (in af-tutorial directory) call
 
 ```ruby
 source 'http://rubygems.org'
-gem 'active-fedora'
+gem 'active-fedora', '~> 7.0.0'
 ```
 
 ### Step 3: Run bundler
