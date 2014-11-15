@@ -2,7 +2,12 @@
 
 To bootstrap your environment, make sure you clone the right repo: http://github.com/projecthydra/active-fedora (remote should be git@github.com:projecthydra/active_fedora.git)
 
-To run tests, spin down all other jetty instances (or anything on port 8983), then launch `rake active_fedora:hudson` which configures and starts jetty, loads fixtures, runs spec tests, and then closes down.  If the hudson task bombs on you ("unable to connect to Fedora"), run the following tasks: `rake jetty:start; rake active_fedora:load_fixtures environment=test; rake spec; rake jetty:stop`
+To run tests, spin down all other jetty instances (or anything on port 8983), then launch `rake ci` which configures and starts jetty, runs spec tests, and then closes down.  If the that task bombs on you ("unable to connect to Fedora"), you can run each task manually: 
+
+    rake jetty:clean
+    rake jetty:start
+    rake spec
+    rake jetty:stop
 
 # ActiveFedora release management, step by step
 
