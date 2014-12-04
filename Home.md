@@ -20,6 +20,8 @@ The most current tutorial, which is actively maintained, is within the [Dive int
 
 [API Documentation at rubydoc.info](http://rubydoc.info/gems/active-fedora/frames)
 
+[[Fedora 4 Glossary]]
+
 
 ## Release Management
 [[Release management process]]
