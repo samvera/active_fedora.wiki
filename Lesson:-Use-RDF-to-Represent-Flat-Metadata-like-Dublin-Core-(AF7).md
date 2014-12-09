@@ -197,5 +197,4 @@ ds.resource.title
 **TODO: Add asset stuff here**
 
 # Next Step
-**NOTE: These links are probably broken.**
-Go on to [[Lesson: Define a custom Vocabulary (AF7)]] or return to the [[Tame your RDF Metadata with ActiveFedora 7]] landing page.
+Go on to [[Lesson: Define a custom Vocabulary (AF7)]] or return to the [[Tame your RDF Metadata with ActiveFedora]] landing page.
