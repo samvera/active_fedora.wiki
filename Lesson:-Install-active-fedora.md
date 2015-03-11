@@ -1,4 +1,4 @@
-This Tutorial is known to work with ActiveFedora version 6.0.0.  
+This Tutorial is known to work with ActiveFedora version 9.0.0.  
 _Please update this wiki to reflect any other versions that have been tested._
 
 # Goals
@@ -21,7 +21,7 @@ Using whichever editor you prefer, create a file (in af-tutorial directory) call
 
 ```ruby
 source 'http://rubygems.org'
-gem 'active-fedora', '~> 7.0.0'
+gem 'active-fedora', '~> 9.0.0'
 ```
 
 ### Step 3: Run bundler
@@ -37,6 +37,4 @@ bundle install
 You should now be set to use irb to run the following examples.
 
 # Next Step
-If you're doing the **RDF ActiveFedora Tutorial (AF6)**, proceed to [[Lesson: Use RDF to represent flat metadata like Dublin Core]]
-
-If you're doing the **RDF ActiveFedora Tutorial (AF7)**, proceed to [[Lesson: Use RDF to represent flat metadata like Dublin Core (AF7)]]
+Proceed to [[Lesson: Use RDF to represent flat metadata like Dublin Core]]
