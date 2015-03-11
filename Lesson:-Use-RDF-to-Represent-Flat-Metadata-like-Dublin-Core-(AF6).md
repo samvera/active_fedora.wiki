@@ -1,4 +1,4 @@
-This lesson is known to work with active-fedora version 6.1.1.   
+This lesson is known to work with active-fedora version 6.x.   
 _Please update this wiki to reflect any other versions that have been tested._
 
 # Goals
