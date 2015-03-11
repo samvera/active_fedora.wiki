@@ -1,6 +1,6 @@
 # Tame your RDF Metadata with ActiveFedora
 
-This Tutorial is known to work with ActiveFedora version 6.0.0.   
+This Tutorial is known to work with ActiveFedora version 9.0.0.   
 _Please update this wiki to reflect any other versions that have been tested._
 
 ## Notes
@@ -18,19 +18,7 @@ _Please update this wiki to reflect any other versions that have been tested._
 * Use your Ruby Classes to Parse and edit existing RDF documents
 * Put your RDF into Fedora Datastreams and Retrieve it from Fedora Datastreams
 
-## Lessons (ActiveFedora 7)
-1. [[Install ActiveFedora]]
-1. [[Lesson: Use RDF to represent flat metadata like Dublin Core (AF7)]]
-1. [[Lesson: Define a custom Vocabulary (AF7)]]
-1. [[Lesson: Define a Complex Network of Related RDF Types (AF7)]]
-1. [[Lesson: Using Rails Nested Attributes behavior to modify Nested Nodes (AF7)]]
-1. [[Lesson: Use Rails fields_for helper to Create Forms that Edit Complex Nested RDF Graphs (AF7)]]
-1. [[Lesson: Write your RDF into Fedora Datastreams (AF7)]]
-1. [[Lesson: Control Indexing of your RDF metadata (AF7)]]
-1. [[Lesson: Using typed predicates in your models (AF7)]]
-
-## Lessons (ActiveFedora 6)
-
+## Lessons 
 1. [[Install ActiveFedora]]
 1. [[Lesson: Use RDF to represent flat metadata like Dublin Core]]
 1. [[Lesson: Define a custom Vocabulary]]
@@ -40,11 +28,6 @@ _Please update this wiki to reflect any other versions that have been tested._
 1. [[Lesson: Write your RDF into Fedora Datastreams]]
 1. [[Lesson: Control Indexing of your RDF metadata]]
 1. [[Lesson: Using typed predicates in your models]]
-
-Unfinished Lessons:
-
-1. [[Lesson: Using RDF lists]]
-1. [[Lesson: Parse an Existing RDF File with a Terminology]]
 
 ## Next Steps
 
