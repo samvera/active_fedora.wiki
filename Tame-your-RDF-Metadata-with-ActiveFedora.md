@@ -20,7 +20,7 @@ _Please update this wiki to reflect any other versions that have been tested._
 
 ## Lessons 
 1. [[Lesson: Install ActiveFedora]]
-1. [[Lesson: Use RDF to represent flat metadata like Dublin Core]]
+1. [[Lesson: Use RDF to Represent Flat Metadata like Dublin Core (AF7)]]
 1. [[Lesson: Define a custom Vocabulary]]
 1. [[Lesson: Define a Complex Network of Related RDF Types]]
 1. [[Lesson: Using Rails Nested Attributes behavior to modify Nested Nodes]]
