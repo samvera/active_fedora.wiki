@@ -1,4 +1,4 @@
-Background: https://groups.google.com/d/msg/hydra-tech/t4K3rdFIfhg/p0SNT15DnvwJ
+Background discussion: https://groups.google.com/d/msg/hydra-tech/t4K3rdFIfhg/p0SNT15DnvwJ
 
 ActiveFedora 7.x/8.x permits loading any repository object into any model, regardless of the model assertions persisted for that object (via hasModel in RELS-EXT).
 
