@@ -2,7 +2,7 @@
 
 *ActiveFedora 7.x/8.x permits loading any repository object into any model, regardless of the model assertions persisted for that object (via hasModel in RELS-EXT).  One way to patch this behavior and force casting to a known model for the object is presented.*
 
-For example, if you have an object asserting the `Collection` module with PID `test:1`, you can retrieve that object via the `.find` method on another model class:
+For example, if you have an object asserting the `Collection` model with PID `test:1`, you can retrieve that object via the `.find` method on another model class:
 
 ```ruby
 > Item.find("test:1")
