@@ -23,3 +23,19 @@ end
 ```
 
 Note that we have eliminated logic that might be needed in cases that use model class hierarchies.  We are assuming that we do not need to find the most specific class model known, and that the first is sufficient.
+
+A more subtle change is required in `ActiveFedora::FinderMethods#load_from_fedora` in order to force casting by default, e.g., when using `.find`.  Instead of the AF 7.x/8.x behavior, which only forces casting if the `cast` parameter is `nil` and `klass` is `ActiveFedora::Base`, here we force casting unless the `cast` parameter is explicitly `false`:
+
+```ruby
+ActiveFedora::FinderMethods.module_eval do
+  # Override tries to cast by default                                                                           
+  def load_from_fedora(pid, cast)
+    inner = ActiveFedora::DigitalObject.find(klass, pid)
+    obj = klass.allocate.init_with_object(inner)
+    if cast != false
+      obj = obj.adapt_to_cmodel
+    end
+    obj
+  end
+end
+```
