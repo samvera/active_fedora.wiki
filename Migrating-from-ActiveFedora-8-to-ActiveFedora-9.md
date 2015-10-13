@@ -20,7 +20,7 @@ Methods
 
 Notes
 
-`#pid` exists but is not the id of the "parent" resource as in a sense it is for an AF datastream (#pid returns the PID of the digital object of which the datastream is a part.)
+- `#pid` exists but is not the id of the "parent" resource as in a sense it is for an AF datastream (#pid returns the PID of the digital object of which the datastream is a part.)
 
 ### `ActiveFedora::Datastreams`
 
