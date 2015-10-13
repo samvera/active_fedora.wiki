@@ -1,11 +1,11 @@
 NR = No Replacement
 
-`ActiveFedora::Base` methods not deprecated
+AF8 `ActiveFedora::Base` methods not deprecated
 
     #internal_uri (use #uri)?
     .connection_for_pid
 
-`ActiveFedora::Datastream` methods that do not exist in ActiveFedora::File
+AF8 `ActiveFedora::Datastream` methods that do not exist in AF9 `ActiveFedora::File`
 
     #pid (NR)
     #dsSize 
