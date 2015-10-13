@@ -1,9 +1,12 @@
-ActiveFedora::Base methods not deprecated
+NR = No Replacement
 
-    #internal_uri
+`ActiveFedora::Base` methods not deprecated
+
+    #internal_uri (use #uri)?
     .connection_for_pid
 
-ActiveFedora::Datastream methods that do not exist in ActiveFedora::File
+`ActiveFedora::Datastream` methods that do not exist in ActiveFedora::File
 
-    #pid 
-    #external?
+    #pid (NR)
+    #dsSize 
+    #external? (NR)
