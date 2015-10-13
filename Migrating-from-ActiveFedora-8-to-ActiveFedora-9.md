@@ -11,7 +11,10 @@ AF8 `ActiveFedora::Datastream` methods that do not exist in AF9 `ActiveFedora::F
     #dsSize -> #size
     #external? (NR)
     #mimeType -> #mime_type
-    #pid (NR)
+
+    Notes
+
+    #pid exists but is not the id of the "parent" resource as in a sense it is for an AF datastream (#pid returns the PID of the digital object of which the datastream is a part.)
 
 AF8 `ActiveFedora::Datastreams` methods not present in AF9 `ActiveFedora::FilesHash`
 
