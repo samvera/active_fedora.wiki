@@ -11,3 +11,7 @@ AF8 `ActiveFedora::Datastream` methods that do not exist in AF9 `ActiveFedora::F
     #external? (NR)
     #mimeType -> #mime_type
     #pid (NR)
+
+AF8 `ActiveFedora::Datastreams` methods not present in AF9 `ActiveFedora::FilesHash`
+
+    #include? -> #key? (or #has_key?)
