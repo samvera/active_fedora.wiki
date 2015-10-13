@@ -8,5 +8,5 @@ AF8 `ActiveFedora::Base` methods not deprecated
 AF8 `ActiveFedora::Datastream` methods that do not exist in AF9 `ActiveFedora::File`
 
     #pid (NR)
-    #dsSize 
+    #dsSize -> #size
     #external? (NR)
