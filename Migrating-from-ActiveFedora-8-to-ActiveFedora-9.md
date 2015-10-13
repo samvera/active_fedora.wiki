@@ -5,4 +5,5 @@ ActiveFedora::Base methods not deprecated
 
 ActiveFedora::Datastream methods that do not exist in ActiveFedora::File
 
+    #pid 
     #external?
