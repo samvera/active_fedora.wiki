@@ -4,24 +4,20 @@
 
 Methods
 
-    #internal_uri 
-    .connection_for_pid (NR)
+- `#internal_uri` - Use `#id` for relative repo URL path as string; `#uri` returns a `RDF::URI`.
+- `.connection_for_pid` - NR
 
 ### `ActiveFedora::Datastream`
 
-Now `ActiveFedora::File`
+Use `ActiveFedora::File`
 
 Methods
 
-    #dsid (NR, a File has an #id, but it's not the equivalent of an F3 datastream id)
-    #dsSize -> #size
-    #external? (NR)
-    #mimeType -> #mime_type
-    #pid
-
-Notes
-
-- `#pid` exists as a deprecated version of `#id`, but is not the id of the "parent" resource as it is for an F3 datastream (#pid returns the PID of the digital object of which the F3 datastream is a part.)
+- `#dsid` - NR, a `File` has an `#id`, but it's not the equivalent of an F3 datastream id
+- `#dsSize` - Use `#size`
+- `#external?` - NR
+- `#mimeType` - Use `#mime_type`
+- `#pid` - Exists as a deprecated version of `#id`, but return value is not the id of the "parent" resource as it is for an F3 datastream (`#pid` returns the PID of the digital object of which the F3 datastream is a part).
 
 ### `ActiveFedora::Datastreams`
 
@@ -29,4 +25,4 @@ Now `ActiveFedora::FilesHash`
 
 Methods
 
-    #include? -> #key? (or #has_key?)
+- `#include?` - Use `#key?` or `#has_key?` (see https://github.com/projecthydra/active_fedora/pull/907)
