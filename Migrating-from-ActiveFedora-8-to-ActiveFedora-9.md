@@ -1,3 +1,5 @@
+See also: [ActiveFedora 9.0.0 Release Notes](https://github.com/projecthydra/active_fedora/releases/tag/v9.0.0)
+
 **NR** = No Replacement; **F3** = Fedora 3; **F4** = Fedora 4; **AF8/9** = ActiveFedora 8/9
 
 ### `ActiveFedora::Base` 
