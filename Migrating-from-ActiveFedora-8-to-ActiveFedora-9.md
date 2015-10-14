@@ -13,7 +13,7 @@ DEPRECATED - use `ActiveFedora::File`
 
 Methods
 
-- `#dsid` - NR, a `File` has an `#id`, but it's not the equivalent of an F3 datastream id
+- `#dsid` - NR, a `File` has an `#id`, but it's not the functional equivalent of an F3 datastream id
 - `#dsSize` - Use `#size`
 - `#external?` - NR
 - `#mimeType` - Use `#mime_type`
