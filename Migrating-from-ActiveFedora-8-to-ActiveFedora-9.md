@@ -26,3 +26,7 @@ Now `ActiveFedora::FilesHash`
 Methods
 
 - `#include?` - Use `#key?` or `#has_key?` (https://github.com/projecthydra/active_fedora/pull/907 proposes `#include` alias)
+
+### `ActiveFedora::SemanticNode`
+
+Removed
