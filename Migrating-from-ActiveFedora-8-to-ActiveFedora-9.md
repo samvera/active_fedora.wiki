@@ -9,7 +9,7 @@ Methods
 
 ### `ActiveFedora::Datastream`
 
-Use `ActiveFedora::File`
+DEPRECATED - use `ActiveFedora::File`
 
 Methods
 
