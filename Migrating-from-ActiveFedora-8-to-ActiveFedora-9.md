@@ -9,6 +9,7 @@ Methods
 - `#internal_uri` - Use `#id` for relative repo URL path as string; `#uri` returns a `RDF::URI`.
 - `.connection_for_pid` - NR
 - `#datastreams` is deprecated, use `#attached_files`
+- If you previously used `#apply_depositor_metadata`, now include `Hydra::WithDepositor`
 
 ### `ActiveFedora::Datastream`
 
