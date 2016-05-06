@@ -2,7 +2,7 @@
 You can run the entire test suite for active_fedora *(and most other hydra applications & gems)* by running `rake ci` from the application root.  Sometimes, though, you want to run an individual test without the overhead of waiting for the entire test suite to complete.
 
 ## Essential Services
-For any Hydra-based application and most gems, you will need have Solr and Fedora services running on the expected test ports. (There may also be other services that you need to start that will be described in your project README.)  Hydra expects Solr and Fedora to be running on the ports configured in `config/solr.yml` and `config/fedora.yml` respectively.  The default is to run a Solr test server on port 8985 and a Fedora test server on port 8986 on localhost. 
+For any Hydra-based application and most gems, Solr and Fedora must be running on the expected test ports. There may be other services that you need to start as well, check your project README.  Hydra expects Solr and Fedora to be running on the ports configured in `config/solr.yml` and `config/fedora.yml` respectively.  The default is to run a Solr test server on port 8985 and a Fedora test server on port 8986 on localhost. 
 
 In development and test environments, we usually use solr_wrapper and fcrepo_wrapper to start these services. To do this, open a separate terminal window and start a Solr instance using the provided config file:
 ```
