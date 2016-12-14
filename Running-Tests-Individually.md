@@ -13,7 +13,7 @@ Then open a separate terminal window and start a Fedora test instance (using the
 fcrepo_wapper --config config/fcrepo_wrapper_test.yml
 ```
 
-The wrapper config files specified in the example above are provided by the Hydra application generator and contain default configuration values needed to run the test services.  See the documentation for [solr_wrapper](https://github.com/cbeer/solr_wrapper#solrwrapper) and [fcrepo](https://github.com/cbeer/solr_wrapper#solrwrapper) wrapper for information about additional configuration options.
+The wrapper config files specified in the example above are provided by the Hydra application generator and contain default configuration values needed to run the test services.  See the documentation for [solr_wrapper](https://github.com/cbeer/solr_wrapper#solrwrapper) and [fcrepo_wrapper](https://github.com/cbeer/fcrepo_wrapper) wrapper for information about additional configuration options.
 
 ## Running Tests
 ### Run the full test suite
