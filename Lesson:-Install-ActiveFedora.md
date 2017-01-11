@@ -37,4 +37,4 @@ bundle install
 You should now be set to use irb to run the following examples.
 
 # Next Step
-Proceed to [[Lesson: Use RDF to represent flat metadata like Dublin Core]]
+Proceed to [[Lesson: Use RDF to Represent Flat Metadata like Dublin Core (AF7)]]
