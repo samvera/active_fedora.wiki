@@ -1,6 +1,6 @@
 # Tame your RDF Metadata with ActiveFedora
 
-This Tutorial is known to work with ActiveFedora version 9.0.0.   
+This Tutorial is known to work with ActiveFedora version 11.0.0.   
 _Please update this wiki to reflect any other versions that have been tested._
 
 ## Notes
@@ -18,7 +18,7 @@ _Please update this wiki to reflect any other versions that have been tested._
 * Use your Ruby Classes to Parse and edit existing RDF documents
 * Put your RDF into Fedora Datastreams and Retrieve it from Fedora Datastreams
 
-## Lessons 
+## Lessons
 1. [[Lesson: Install ActiveFedora]]
 1. [[Lesson: Use RDF to Represent Flat Metadata like Dublin Core (AF7)]]
 1. [[Lesson: Define a custom Vocabulary]]
