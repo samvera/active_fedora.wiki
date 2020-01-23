@@ -11,8 +11,8 @@ To run tests, spin down all other jetty instances (or anything on port 8983), th
 
 # ActiveFedora release management, step by step
 
-1. Ensure submitter of pull request is on the [Hydra Project's Contributor License Agreement list](https://wiki.duraspace.org/x/UofvAQ) for ActiveFedora.  If not, ping [Richard Green](mailto:r.green@hull.ac.uk) and request that this be done. (We ultimately want to be sure that all code contributed to Hydra components comes from someone who has signed the CLA.)
-1. Merge the pull request via [GitHub](https://github.com/projecthydra/active_fedora/pulls). (Click the (?) icon for instructions.)
+1. Ensure submitter of pull request is on the [Samvera's Contributor License Agreement list](https://wiki.lyrasis.org/pages/viewpage.action?pageId=87460368) for ActiveFedora.  If not, ping [Steering](mailto:legal@samvera.org) and request that this be done. (We ultimately want to be sure that all code contributed to Hydra components comes from someone who has signed the CLA.)
+1. Merge the pull request via [GitHub](https://github.com/samvera/active_fedora/pulls). (Click the (?) icon for instructions.)
 1. Pull that code into your locally cloned repo (and run the usual steps after the pull, e.g., source .rvmrc, bundle install, etc.)
 1. Run specs (assuming they pass, continue), or verify specs are passing on the [CI server](http://ci.projectblacklight.org/jenkins/job/active_fedora/).
 1. Bump version number in [lib/active_fedora/version.rb](https://github.com/projecthydra/active_fedora/blob/master/lib/active_fedora/version.rb)
