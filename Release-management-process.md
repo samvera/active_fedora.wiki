@@ -21,5 +21,5 @@ To run tests, spin down all other jetty instances (or anything on port 8983), th
 1. Build the gem and push it to rubygems.org, tag the release, push the finished tagged release to master: `rake release`
   * If you happen to get an error "rake aborted! There are files that need to be committed first," you may have stuff cluttering up AF's built-in jetty submodule.  If so, do the following: `cd jetty; git checkout .; git clean -df; cd ..; rake release`
   * If this is your first time pushing to rubygems.org, you will be prompted for your rubygem credentials, in which case do the following: `gem push; rake release`
-1. Send a release message to [hydra-tech](mailto:samvera-tech@googlegroups.com) and [samvera-releases](mailto:samvera-releases@googlegroups.com) describing the changes (which you can copy from the release notes)
+1. Send a release message to [samvera-tech](mailto:samvera-tech@googlegroups.com) and [samvera-releases](mailto:samvera-releases@googlegroups.com) describing the changes (which you can copy from the release notes)
 
