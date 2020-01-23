@@ -1,6 +1,6 @@
 # Bootstrapping and testing (for new AF release managers)
 
-To bootstrap your environment, make sure you clone the right repo: http://github.com/samvera/active-fedora (remote should be git@github.com/samvera/active_fedora.git)
+To bootstrap your environment, make sure you clone the right repo: http://github.com/samvera/active_fedora 
 
 To run tests, spin down all other jetty instances (or anything on port 8983), then launch `rake ci` which configures and starts jetty, runs spec tests, and then closes down.  If the that task bombs on you ("unable to connect to Fedora"), you can run each task manually: 
 
