@@ -1,3 +1,5 @@
+**NOTE: This information does NOT apply to Fedora versions 4 and higher**
+
 A datastream with a control_group = 'E' is an external datastream.  An external datastream just stores a location of an external file rather than storing the file itself.
 
 ```ruby
